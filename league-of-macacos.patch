@@ -1,5 +1,5 @@
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/index.html lom-b/index.html
---- lom-a/index.html	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/index.html	2026-12-30 11:28:58.852259716 +0000
 +++ lom-b/index.html	2026-12-30 11:19:23.558927123 +0000
 @@ -1,5 +1,5 @@
  <!doctype html>
@@ -59,7 +59,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        /* Display face for menu titles; falls back to Georgia. Served from
           here rather than from Google Fonts: a font on someone else's CDN
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/scripts/make_skin_cards.mjs lom-b/scripts/make_skin_cards.mjs
---- lom-a/scripts/make_skin_cards.mjs	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/scripts/make_skin_cards.mjs	2026-12-30 11:28:59.168315053 +0000
 +++ lom-b/scripts/make_skin_cards.mjs	2026-12-30 10:14:06.836560196 +0000
 @@ -52,65 +52,70 @@
  // is still to come, and the place it is seen in.
@@ -148,7 +148,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
  function png(file) {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/account_name.ts lom-b/server/account_name.ts
---- lom-a/server/account_name.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/account_name.ts	2026-12-30 11:28:59.229548424 +0000
 +++ lom-b/server/account_name.ts	2026-12-30 11:00:45.866512832 +0000
 @@ -48,10 +48,10 @@
  export function nameErrorMessage(err: NameError): string {
@@ -165,7 +165,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    }
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/arena_runner.ts lom-b/server/arena_runner.ts
---- lom-a/server/arena_runner.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/arena_runner.ts	2026-12-30 11:28:59.230182314 +0000
 +++ lom-b/server/arena_runner.ts	2026-12-30 11:01:01.243568804 +0000
 @@ -31,7 +31,7 @@
    // queue is full, so a busy Arena says so instead of piling up.
@@ -186,7 +186,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      });
    }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/arena_service.ts lom-b/server/arena_service.ts
---- lom-a/server/arena_service.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/arena_service.ts	2026-12-30 11:28:59.230267412 +0000
 +++ lom-b/server/arena_service.ts	2026-12-30 11:00:45.866721654 +0000
 @@ -221,28 +221,28 @@
    targetId: unknown,
@@ -249,7 +249,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    try {
      const summary = await runArenaMatch(deps, plan);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/bots.ts lom-b/server/bots.ts
---- lom-a/server/bots.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/bots.ts	2026-12-30 11:28:59.236118182 +0000
 +++ lom-b/server/bots.ts	2026-12-30 11:00:45.869365463 +0000
 @@ -54,20 +54,20 @@
    raw: unknown,
@@ -410,7 +410,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    // case the engine tightened a bound since.
    const checked = checkPlaybook(target.playbook);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/classic_rejoin.ts lom-b/server/classic_rejoin.ts
---- lom-a/server/classic_rejoin.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/classic_rejoin.ts	2026-12-30 11:28:59.237143530 +0000
 +++ lom-b/server/classic_rejoin.ts	2026-12-30 11:00:45.869155179 +0000
 @@ -18,9 +18,9 @@
  export function rejoinNotice(screen: unknown, classic: boolean, royale: boolean): string | null {
@@ -425,7 +425,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    return null;
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/code_guess.ts lom-b/server/code_guess.ts
---- lom-a/server/code_guess.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/code_guess.ts	2026-12-30 11:28:59.237342999 +0000
 +++ lom-b/server/code_guess.ts	2026-12-30 11:01:25.808436364 +0000
 @@ -27,10 +27,10 @@
  
@@ -442,7 +442,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  const CODE_SHAPE = /^[A-Za-z]{5,6}$/;
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/commons.ts lom-b/server/commons.ts
---- lom-a/server/commons.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/commons.ts	2026-12-30 11:28:59.237445142 +0000
 +++ lom-b/server/commons.ts	2026-12-30 11:00:45.870356422 +0000
 @@ -105,7 +105,7 @@
      super(message);
@@ -524,7 +524,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      this.run('INSERT OR IGNORE INTO commons_reports VALUES(?,?,?)', l.id, id, now);
      const from = this.reportedFrom.get(l.id) ?? new Map<number, { place: string; at: number }>();
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/display.ts lom-b/server/display.ts
---- lom-a/server/display.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/display.ts	2026-12-30 11:28:59.243607791 +0000
 +++ lom-b/server/display.ts	2026-12-30 11:00:45.868492325 +0000
 @@ -25,16 +25,16 @@
  ): ForgeOutcome<{ display: ForgedDisplay }> {
@@ -547,7 +547,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    return { ok: true, display };
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/email_address.ts lom-b/server/email_address.ts
---- lom-a/server/email_address.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/email_address.ts	2026-12-30 11:28:59.244299098 +0000
 +++ lom-b/server/email_address.ts	2026-12-30 11:00:45.868329890 +0000
 @@ -40,7 +40,7 @@
  }
@@ -561,7 +561,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +  return 'Isso não parece um endereço de e-mail.';
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/forge.ts lom-b/server/forge.ts
---- lom-a/server/forge.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/forge.ts	2026-12-30 11:28:59.244939668 +0000
 +++ lom-b/server/forge.ts	2026-12-30 11:00:45.867049078 +0000
 @@ -124,7 +124,7 @@
    if (held < embers) {
@@ -733,7 +733,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    return { ok: true, status: job.status, stage: job.stage, error: job.error };
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/forge_brief.ts lom-b/server/forge_brief.ts
---- lom-a/server/forge_brief.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/forge_brief.ts	2026-12-30 11:28:59.245029964 +0000
 +++ lom-b/server/forge_brief.ts	2026-12-30 11:00:45.870565754 +0000
 @@ -246,27 +246,27 @@
    req: BriefRequest,
@@ -867,7 +867,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    };
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/forge_chats.ts lom-b/server/forge_chats.ts
---- lom-a/server/forge_chats.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/forge_chats.ts	2026-12-30 11:28:59.245112197 +0000
 +++ lom-b/server/forge_chats.ts	2026-12-30 11:01:28.057858096 +0000
 @@ -38,21 +38,21 @@
  // formed. Unlike a request thread (suggest.ts), a saved one may be empty
@@ -918,7 +918,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    }
    const chats = chatsOf(deps.store, req.id);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/gallery.ts lom-b/server/gallery.ts
---- lom-a/server/gallery.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/gallery.ts	2026-12-30 11:28:59.245537234 +0000
 +++ lom-b/server/gallery.ts	2026-12-30 11:00:45.867508370 +0000
 @@ -141,7 +141,7 @@
  ): ForgeOutcome<{ likes: number }> {
@@ -967,7 +967,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    deps.store.setForgedVisibility(id, fields);
    return { ok: true };
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/generation/tripo.ts lom-b/server/generation/tripo.ts
---- lom-a/server/generation/tripo.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/generation/tripo.ts	2026-12-30 11:28:59.246479537 +0000
 +++ lom-b/server/generation/tripo.ts	2026-12-30 11:03:45.734741266 +0000
 @@ -80,37 +80,37 @@
  // role's list, pinned by test.
@@ -1031,7 +1031,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  };
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/guests.ts lom-b/server/guests.ts
---- lom-a/server/guests.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/guests.ts	2026-12-30 11:28:59.246575340 +0000
 +++ lom-b/server/guests.ts	2026-12-30 11:00:45.867672197 +0000
 @@ -188,13 +188,13 @@
  export function guestNameMessage(err: GuestNameError): string {
@@ -1051,7 +1051,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        return nameErrorMessage(err);
    }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/lobby_doors.ts lom-b/server/lobby_doors.ts
---- lom-a/server/lobby_doors.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/lobby_doors.ts	2026-12-30 11:28:59.247283041 +0000
 +++ lom-b/server/lobby_doors.ts	2026-12-30 11:00:45.867848157 +0000
 @@ -12,8 +12,8 @@
  import { CREATE_LIMIT_MESSAGE, LIMITED_MESSAGE, lobbyCode } from './code_guess';
@@ -1065,7 +1065,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  export type LobbyDoorMsg = Extract<
    ClientMsg,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/mail_messages.ts lom-b/server/mail_messages.ts
---- lom-a/server/mail_messages.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/mail_messages.ts	2026-12-30 11:28:59.247477383 +0000
 +++ lom-b/server/mail_messages.ts	2026-12-30 11:00:45.866385804 +0000
 @@ -44,18 +44,18 @@
  export function confirmMail(to: string, name: string, url: string, ttlMs: number): Mail {
@@ -1118,7 +1118,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    };
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/main.ts lom-b/server/main.ts
---- lom-a/server/main.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/main.ts	2026-12-30 11:28:59.247656872 +0000
 +++ lom-b/server/main.ts	2026-12-30 11:00:45.865449247 +0000
 @@ -430,7 +430,7 @@
      (clientId) =>
@@ -1798,7 +1798,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
              walkOutOfMatch(c, entry, matchId, 'idle');
              console.log(`match ${matchId}: ${c.name} removed for inactivity`);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/matchmaker.ts lom-b/server/matchmaker.ts
---- lom-a/server/matchmaker.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/matchmaker.ts	2026-12-30 11:28:59.249929128 +0000
 +++ lom-b/server/matchmaker.ts	2026-12-30 11:00:45.866130245 +0000
 @@ -213,18 +213,18 @@
    phase?: 'queue' | 'select' | 'match';
@@ -1874,7 +1874,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        } else if (fate === 'reopen') {
          // A guard against a match end never reported.
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/night_coach.ts lom-b/server/night_coach.ts
---- lom-a/server/night_coach.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/night_coach.ts	2026-12-30 11:28:59.250001807 +0000
 +++ lom-b/server/night_coach.ts	2026-12-30 11:00:45.870130798 +0000
 @@ -292,12 +292,12 @@
    action: unknown,
@@ -1902,7 +1902,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    const version = applyProposalVersion(
      deps.store,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/password.ts lom-b/server/password.ts
---- lom-a/server/password.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/password.ts	2026-12-30 11:28:59.250298252 +0000
 +++ lom-b/server/password.ts	2026-12-30 11:00:45.868145575 +0000
 @@ -36,8 +36,8 @@
  
@@ -1916,7 +1916,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
  // A fresh salt every time, so the same password twice gives two different
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/playbook_suggest.ts lom-b/server/playbook_suggest.ts
---- lom-a/server/playbook_suggest.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/playbook_suggest.ts	2026-12-30 11:28:59.260979655 +0000
 +++ lom-b/server/playbook_suggest.ts	2026-12-30 11:01:01.244592063 +0000
 @@ -289,11 +289,11 @@
        } catch {
@@ -2001,7 +2001,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    reader.finish();
    return {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/progress.ts lom-b/server/progress.ts
---- lom-a/server/progress.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/progress.ts	2026-12-30 11:28:59.261450381 +0000
 +++ lom-b/server/progress.ts	2026-12-30 11:02:11.533703195 +0000
 @@ -86,7 +86,7 @@
    const earned = milestones(progress, match.won, match.kills, match.assists);
@@ -2013,7 +2013,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    progress.last = {
      stars,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/route_failure.ts lom-b/server/route_failure.ts
---- lom-a/server/route_failure.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/route_failure.ts	2026-12-30 11:28:59.262439444 +0000
 +++ lom-b/server/route_failure.ts	2026-12-30 11:00:45.868713821 +0000
 @@ -32,14 +32,14 @@
      return {
@@ -2034,7 +2034,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +  return jsonReply(500, 'Algo deu errado no servidor; tente de novo.');
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/royale_service.ts lom-b/server/royale_service.ts
---- lom-a/server/royale_service.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/royale_service.ts	2026-12-30 11:28:59.268835262 +0000
 +++ lom-b/server/royale_service.ts	2026-12-30 11:00:45.869613648 +0000
 @@ -260,7 +260,7 @@
      }
@@ -2106,7 +2106,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        return null;
      }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/social.ts lom-b/server/social.ts
---- lom-a/server/social.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/social.ts	2026-12-30 11:28:59.274959544 +0000
 +++ lom-b/server/social.ts	2026-12-30 11:00:45.865128135 +0000
 @@ -47,7 +47,7 @@
  type Pair = { a: number; b: number };
@@ -2289,7 +2289,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      const view = this.view(id, now);
      const profile =
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/solo_room.ts lom-b/server/solo_room.ts
---- lom-a/server/solo_room.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/solo_room.ts	2026-12-30 11:28:59.275307375 +0000
 +++ lom-b/server/solo_room.ts	2026-12-30 11:00:45.868881265 +0000
 @@ -47,7 +47,7 @@
      if (!this.available(client) || this.owners.has(client.accountId)) {
@@ -2345,7 +2345,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    }
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/suggest.ts lom-b/server/suggest.ts
---- lom-a/server/suggest.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/suggest.ts	2026-12-30 11:28:59.280225298 +0000
 +++ lom-b/server/suggest.ts	2026-12-30 11:01:01.243867144 +0000
 @@ -346,7 +346,7 @@
        } catch {
@@ -2487,7 +2487,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    };
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/suggest_look.ts lom-b/server/suggest_look.ts
---- lom-a/server/suggest_look.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/suggest_look.ts	2026-12-30 11:28:59.280306420 +0000
 +++ lom-b/server/suggest_look.ts	2026-12-30 11:00:45.871072745 +0000
 @@ -227,25 +227,25 @@
    req: SuggestRequest,
@@ -2572,7 +2572,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    };
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/suggest_stats.ts lom-b/server/suggest_stats.ts
---- lom-a/server/suggest_stats.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/suggest_stats.ts	2026-12-30 11:28:59.280407972 +0000
 +++ lom-b/server/suggest_stats.ts	2026-12-30 11:00:45.871298108 +0000
 @@ -186,28 +186,28 @@
    req: SuggestRequest,
@@ -2652,7 +2652,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    };
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/server/thornfray_service.ts lom-b/server/thornfray_service.ts
---- lom-a/server/thornfray_service.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/server/thornfray_service.ts	2026-12-30 11:28:59.285603030 +0000
 +++ lom-b/server/thornfray_service.ts	2026-12-30 11:00:45.869907870 +0000
 @@ -373,14 +373,14 @@
      const { send } = this.deps;
@@ -2726,7 +2726,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        this.close(entry, true);
        return;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/announcer.ts lom-b/src/game/announcer.ts
---- lom-a/src/game/announcer.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/game/announcer.ts	2026-12-30 11:28:59.301135937 +0000
 +++ lom-b/src/game/announcer.ts	2026-12-30 10:59:35.524703594 +0000
 @@ -72,25 +72,29 @@
    if (!shape) return;
@@ -2775,7 +2775,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    state.lastAt = now;
    state.lastId = id;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/announcer_speech.ts lom-b/src/game/announcer_speech.ts
---- lom-a/src/game/announcer_speech.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/game/announcer_speech.ts	2026-12-30 11:28:59.301328966 +0000
 +++ lom-b/src/game/announcer_speech.ts	2026-12-30 10:10:15.799979371 +0000
 @@ -7,12 +7,10 @@
  // Preference order settled by playtest: the local female voices (Zira on
@@ -2811,7 +2811,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    return true;
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/boot.ts lom-b/src/game/boot.ts
---- lom-a/src/game/boot.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/game/boot.ts	2026-12-30 11:28:59.301662887 +0000
 +++ lom-b/src/game/boot.ts	2026-12-30 11:01:35.097426825 +0000
 @@ -373,7 +373,7 @@
      playSfx('ping');
@@ -2876,7 +2876,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          if (notes.combat?.some((n) => n.e === 'contact' && n.cue === 'reset'))
            hud.castPulse('Q', 'ready');
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/cast_window.ts lom-b/src/game/cast_window.ts
---- lom-a/src/game/cast_window.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/game/cast_window.ts	2026-12-30 11:28:59.301949156 +0000
 +++ lom-b/src/game/cast_window.ts	2026-12-30 11:01:35.097864356 +0000
 @@ -30,16 +30,16 @@
    dashEnd = 0,
@@ -2919,7 +2919,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      ready = s.until;
    }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/first_landing.ts lom-b/src/game/first_landing.ts
---- lom-a/src/game/first_landing.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/game/first_landing.ts	2026-12-30 11:28:59.303098870 +0000
 +++ lom-b/src/game/first_landing.ts	2026-12-30 11:01:35.098140293 +0000
 @@ -261,7 +261,7 @@
      const speak = (): void => {
@@ -2931,7 +2931,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          return;
        }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/first_landing_sim.ts lom-b/src/game/first_landing_sim.ts
---- lom-a/src/game/first_landing_sim.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/game/first_landing_sim.ts	2026-12-30 11:28:59.303473772 +0000
 +++ lom-b/src/game/first_landing_sim.ts	2026-12-30 11:01:35.098593133 +0000
 @@ -32,7 +32,7 @@
  // No spell of the player's stays on cooldown longer than this while the
@@ -2943,7 +2943,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  // bodies made for the game.
  const FOE_CHAMPIONS = ['dain', 'korrath'];
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/picture_check.ts lom-b/src/game/picture_check.ts
---- lom-a/src/game/picture_check.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/game/picture_check.ts	2026-12-30 11:28:59.311085253 +0000
 +++ lom-b/src/game/picture_check.ts	2026-12-30 11:01:35.099051553 +0000
 @@ -24,10 +24,10 @@
    getExtension?: (name: string) => LoseContext | null;
@@ -2960,7 +2960,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  // A context the page asked for only to see whether it would be given,
  // handed back: a courtesy, and nothing to fail on.
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/planet_records.ts lom-b/src/game/planet_records.ts
---- lom-a/src/game/planet_records.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/game/planet_records.ts	2026-12-30 11:28:59.311224612 +0000
 +++ lom-b/src/game/planet_records.ts	2026-12-30 11:01:58.127172856 +0000
 @@ -25,7 +25,7 @@
  
@@ -2972,7 +2972,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  }
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/practice_bots.ts lom-b/src/game/practice_bots.ts
---- lom-a/src/game/practice_bots.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/game/practice_bots.ts	2026-12-30 11:28:59.311320315 +0000
 +++ lom-b/src/game/practice_bots.ts	2026-12-30 11:01:35.099344272 +0000
 @@ -19,7 +19,7 @@
  export const DEFAULT_PRACTICE_BOTS: PracticeBots = 'gentle';
@@ -3021,7 +3021,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +  return bots === 'range' ? 'O Range não tem rotas: você começa na sua base.' : null;
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/progress_demo.ts lom-b/src/game/progress_demo.ts
---- lom-a/src/game/progress_demo.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/game/progress_demo.ts	2026-12-30 11:28:59.315917788 +0000
 +++ lom-b/src/game/progress_demo.ts	2026-12-30 11:01:35.099625529 +0000
 @@ -30,7 +30,7 @@
    const sample: typeof fetch = async (url, options) => {
@@ -3066,7 +3066,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      invite.panel.open = host;
    };
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/quality_start.ts lom-b/src/game/quality_start.ts
---- lom-a/src/game/quality_start.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/game/quality_start.ts	2026-12-30 11:28:59.316183356 +0000
 +++ lom-b/src/game/quality_start.ts	2026-12-30 11:01:35.099817670 +0000
 @@ -18,9 +18,9 @@
  export type GraphicsSetting = 'auto' | 'low' | 'high';
@@ -3082,7 +3082,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
  // A choice kept in storage: one of the three, Auto for anything else.
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/royale_demo.ts lom-b/src/game/royale_demo.ts
---- lom-a/src/game/royale_demo.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/game/royale_demo.ts	2026-12-30 11:28:59.317052128 +0000
 +++ lom-b/src/game/royale_demo.ts	2026-12-30 11:01:35.100110439 +0000
 @@ -85,7 +85,7 @@
      score,
@@ -3103,7 +3103,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
    const variant: RoyaleVariant =
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/solo_invite.ts lom-b/src/game/solo_invite.ts
---- lom-a/src/game/solo_invite.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/game/solo_invite.ts	2026-12-30 11:28:59.321490432 +0000
 +++ lom-b/src/game/solo_invite.ts	2026-12-30 11:01:35.100652746 +0000
 @@ -10,7 +10,7 @@
  }
@@ -3115,7 +3115,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  }
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/sparring_core.ts lom-b/src/game/sparring_core.ts
---- lom-a/src/game/sparring_core.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/game/sparring_core.ts	2026-12-30 11:28:59.321867107 +0000
 +++ lom-b/src/game/sparring_core.ts	2026-12-30 11:01:35.100855827 +0000
 @@ -147,7 +147,7 @@
        held.push(heldBy(bot.championId, bot.playbook));
@@ -3127,7 +3127,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          championId: bot.championId,
          sigils: bot.sigils,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/spectate.ts lom-b/src/game/spectate.ts
---- lom-a/src/game/spectate.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/game/spectate.ts	2026-12-30 11:28:59.325988506 +0000
 +++ lom-b/src/game/spectate.ts	2026-12-30 11:01:35.101256528 +0000
 @@ -103,14 +103,14 @@
    bar.className = 'spec-bar';
@@ -3148,7 +3148,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    bar.append(badge, follow, exit);
    container.appendChild(bar);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/star_orchard_records.ts lom-b/src/game/star_orchard_records.ts
---- lom-a/src/game/star_orchard_records.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/game/star_orchard_records.ts	2026-12-30 11:28:59.326341064 +0000
 +++ lom-b/src/game/star_orchard_records.ts	2026-12-30 11:01:58.127498587 +0000
 @@ -17,7 +17,7 @@
  
@@ -3160,7 +3160,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  }
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/voice_lines.ts lom-b/src/game/voice_lines.ts
---- lom-a/src/game/voice_lines.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/game/voice_lines.ts	2026-12-30 11:28:59.327261164 +0000
 +++ lom-b/src/game/voice_lines.ts	2026-12-30 10:10:15.799741704 +0000
 @@ -11,31 +11,31 @@
  import { versioned } from './asset_version';
@@ -3220,7 +3220,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
  export type VoiceLineId = keyof typeof VOICE_LINES;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/main.ts lom-b/src/main.ts
---- lom-a/src/main.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/main.ts	2026-12-30 11:28:59.332145837 +0000
 +++ lom-b/src/main.ts	2026-12-30 11:01:58.128033290 +0000
 @@ -299,7 +299,7 @@
    decorate?: (card: HTMLElement) => void,
@@ -3619,7 +3619,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          }
        }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/net/mastery.ts lom-b/src/net/mastery.ts
---- lom-a/src/net/mastery.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/net/mastery.ts	2026-12-30 11:28:59.333858955 +0000
 +++ lom-b/src/net/mastery.ts	2026-12-30 11:08:58.795033240 +0000
 @@ -7,13 +7,13 @@
  export const MASTERY_THRESHOLDS = [1, 3, 6, 12, 20, 30] as const;
@@ -3654,7 +3654,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
  export function masteryProgress(games: number) {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/net/missions.ts lom-b/src/net/missions.ts
---- lom-a/src/net/missions.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/net/missions.ts	2026-12-30 11:28:59.333965014 +0000
 +++ lom-b/src/net/missions.ts	2026-12-30 10:59:48.705803770 +0000
 @@ -4,13 +4,13 @@
  // Monday, 00:00 UTC
@@ -3703,7 +3703,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +    : 'Aurora · Termine outra partida pública num dia posterior (UTC)';
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/net/progress.ts lom-b/src/net/progress.ts
---- lom-a/src/net/progress.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/net/progress.ts	2026-12-30 11:28:59.334523872 +0000
 +++ lom-b/src/net/progress.ts	2026-12-30 11:08:51.539835985 +0000
 @@ -67,9 +67,9 @@
      )
@@ -3719,7 +3719,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  }
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/net/social.ts lom-b/src/net/social.ts
---- lom-a/src/net/social.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/net/social.ts	2026-12-30 11:28:59.335592023 +0000
 +++ lom-b/src/net/social.ts	2026-12-30 11:00:47.675033298 +0000
 @@ -1,16 +1,16 @@
  import type { Mode } from './progress';
@@ -3756,7 +3756,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    invite?: string;
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/net/tiers.ts lom-b/src/net/tiers.ts
---- lom-a/src/net/tiers.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/net/tiers.ts	2026-12-30 11:28:59.336194146 +0000
 +++ lom-b/src/net/tiers.ts	2026-12-30 11:01:55.060772936 +0000
 @@ -12,11 +12,11 @@
  // From the base rating of 1000 (server/rating.ts) upward in steps of a
@@ -3828,7 +3828,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +  }
 +}
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/render/picture_watch.ts lom-b/src/render/picture_watch.ts
---- lom-a/src/render/picture_watch.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/render/picture_watch.ts	2026-12-30 11:28:59.369530774 +0000
 +++ lom-b/src/render/picture_watch.ts	2026-12-30 10:59:48.706284312 +0000
 @@ -29,7 +29,7 @@
    reload: boolean;
@@ -3865,7 +3865,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        };
    }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/render/renderer.ts lom-b/src/render/renderer.ts
---- lom-a/src/render/renderer.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/render/renderer.ts	2026-12-30 11:28:59.377215705 +0000
 +++ lom-b/src/render/renderer.ts	2026-12-30 11:19:19.153104594 +0000
 @@ -66,6 +66,7 @@
  } from './ability_vfx';
@@ -3976,7 +3976,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      let dz = 0;
      if (x < EDGE_PX) dx -= 1;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/bouts/games.ts lom-b/src/sim/content/bouts/games.ts
---- lom-a/src/sim/content/bouts/games.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/bouts/games.ts	2026-12-30 11:28:59.438406131 +0000
 +++ lom-b/src/sim/content/bouts/games.ts	2026-12-30 10:14:15.116036144 +0000
 @@ -25,36 +25,36 @@
  export const FRAY_GAMES: readonly FrayGame[] = [
@@ -4028,7 +4028,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      rounds: 3,
      released: true,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/camps.ts lom-b/src/sim/content/camps.ts
---- lom-a/src/sim/content/camps.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/camps.ts	2026-12-30 11:28:59.439544328 +0000
 +++ lom-b/src/sim/content/camps.ts	2026-12-30 10:06:18.838671298 +0000
 @@ -35,7 +35,7 @@
    // one body, the first a jungler clears.
@@ -4058,7 +4058,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      body: {
        hp: 900,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/champions/ashvyn.ts lom-b/src/sim/content/champions/ashvyn.ts
---- lom-a/src/sim/content/champions/ashvyn.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/champions/ashvyn.ts	2026-12-30 11:28:59.439697567 +0000
 +++ lom-b/src/sim/content/champions/ashvyn.ts	2026-12-30 11:00:46.286041428 +0000
 @@ -11,14 +11,14 @@
  
@@ -4117,7 +4117,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        cooldown: 64,
        castRange: 10,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/champions/dain.ts lom-b/src/sim/content/champions/dain.ts
---- lom-a/src/sim/content/champions/dain.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/champions/dain.ts	2026-12-30 11:28:59.439766841 +0000
 +++ lom-b/src/sim/content/champions/dain.ts	2026-12-30 11:00:46.290347896 +0000
 @@ -13,14 +13,14 @@
  
@@ -4176,7 +4176,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        manaCost: 75,
        cooldown: 60,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/champions/elowen.ts lom-b/src/sim/content/champions/elowen.ts
---- lom-a/src/sim/content/champions/elowen.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/champions/elowen.ts	2026-12-30 11:28:59.439847662 +0000
 +++ lom-b/src/sim/content/champions/elowen.ts	2026-12-30 11:00:46.293627638 +0000
 @@ -11,12 +11,12 @@
  
@@ -4232,7 +4232,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        cooldown: 64,
        castRange: 9,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/champions/fenn.ts lom-b/src/sim/content/champions/fenn.ts
---- lom-a/src/sim/content/champions/fenn.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/champions/fenn.ts	2026-12-30 11:28:59.439979240 +0000
 +++ lom-b/src/sim/content/champions/fenn.ts	2026-12-30 11:00:46.296687988 +0000
 @@ -12,14 +12,14 @@
  
@@ -4291,7 +4291,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        cooldown: 56.5,
        // The blur has to cross a screen's worth of teamfight to reach the
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/champions/korrath.ts lom-b/src/sim/content/champions/korrath.ts
---- lom-a/src/sim/content/champions/korrath.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/champions/korrath.ts	2026-12-30 11:28:59.440183195 +0000
 +++ lom-b/src/sim/content/champions/korrath.ts	2026-12-30 11:00:46.302742625 +0000
 @@ -12,12 +12,12 @@
  
@@ -4353,7 +4353,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          kind: 'burst',
          forward: true,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/champions/maera.ts lom-b/src/sim/content/champions/maera.ts
---- lom-a/src/sim/content/champions/maera.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/champions/maera.ts	2026-12-30 11:28:59.440249665 +0000
 +++ lom-b/src/sim/content/champions/maera.ts	2026-12-30 11:00:46.306002559 +0000
 @@ -12,12 +12,12 @@
  
@@ -4409,7 +4409,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        cooldown: 67.5,
        castRange: 10,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/champions/nisk.ts lom-b/src/sim/content/champions/nisk.ts
---- lom-a/src/sim/content/champions/nisk.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/champions/nisk.ts	2026-12-30 11:28:59.440335223 +0000
 +++ lom-b/src/sim/content/champions/nisk.ts	2026-12-30 11:08:58.803033240 +0000
 @@ -20,19 +20,18 @@
  
@@ -4476,7 +4476,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        manaCost: 50,
        // The beat between two pods; the store of three is the real clock.
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/champions/ostrand.ts lom-b/src/sim/content/champions/ostrand.ts
---- lom-a/src/sim/content/champions/ostrand.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/champions/ostrand.ts	2026-12-30 11:28:59.440503125 +0000
 +++ lom-b/src/sim/content/champions/ostrand.ts	2026-12-30 11:00:46.325007808 +0000
 @@ -21,15 +21,15 @@
  
@@ -4537,7 +4537,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        cooldown: 70,
        castRange: 4.5,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/champions/rhoka.ts lom-b/src/sim/content/champions/rhoka.ts
---- lom-a/src/sim/content/champions/rhoka.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/champions/rhoka.ts	2026-12-30 11:28:59.440596225 +0000
 +++ lom-b/src/sim/content/champions/rhoka.ts	2026-12-30 11:08:47.660623181 +0000
 @@ -23,15 +23,15 @@
  
@@ -4598,7 +4598,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        cooldown: 60,
        castRange: 6,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/champions/sabran.ts lom-b/src/sim/content/champions/sabran.ts
---- lom-a/src/sim/content/champions/sabran.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/champions/sabran.ts	2026-12-30 11:28:59.440698678 +0000
 +++ lom-b/src/sim/content/champions/sabran.ts	2026-12-30 11:00:46.332129817 +0000
 @@ -6,15 +6,15 @@
  
@@ -4658,7 +4658,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        cooldown: 110,
        castRange: 3,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/champions/sylra.ts lom-b/src/sim/content/champions/sylra.ts
---- lom-a/src/sim/content/champions/sylra.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/champions/sylra.ts	2026-12-30 11:28:59.440783035 +0000
 +++ lom-b/src/sim/content/champions/sylra.ts	2026-12-30 11:08:58.805033240 +0000
 @@ -18,14 +18,15 @@
  
@@ -4717,7 +4717,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        manaCost: 85,
        cooldown: 60,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/champions/torv.ts lom-b/src/sim/content/champions/torv.ts
---- lom-a/src/sim/content/champions/torv.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/champions/torv.ts	2026-12-30 11:28:59.440867221 +0000
 +++ lom-b/src/sim/content/champions/torv.ts	2026-12-30 11:00:46.338877844 +0000
 @@ -14,12 +14,12 @@
  
@@ -4773,7 +4773,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        cooldown: 67.5,
        castRange: 9,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/champions/vesk.ts lom-b/src/sim/content/champions/vesk.ts
---- lom-a/src/sim/content/champions/vesk.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/champions/vesk.ts	2026-12-30 11:28:59.440999549 +0000
 +++ lom-b/src/sim/content/champions/vesk.ts	2026-12-30 11:00:46.344043393 +0000
 @@ -13,12 +13,12 @@
  
@@ -4829,7 +4829,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        cooldown: 67.5,
        // Map-crossing artillery (the map is 150 across): the shot itself is
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/champions/ysmer.ts lom-b/src/sim/content/champions/ysmer.ts
---- lom-a/src/sim/content/champions/ysmer.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/champions/ysmer.ts	2026-12-30 11:28:59.441154912 +0000
 +++ lom-b/src/sim/content/champions/ysmer.ts	2026-12-30 11:08:58.807033240 +0000
 @@ -22,14 +22,15 @@
  
@@ -4889,7 +4889,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        cooldown: 70,
        castRange: 11,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/grafts.ts lom-b/src/sim/content/grafts.ts
---- lom-a/src/sim/content/grafts.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/grafts.ts	2026-12-30 11:28:59.441533229 +0000
 +++ lom-b/src/sim/content/grafts.ts	2026-12-30 10:10:15.800225250 +0000
 @@ -140,26 +140,26 @@
  const SPROUTS: GraftDef[] = [
@@ -5107,7 +5107,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      onCast(ctx, self) {
        refreshBuff(self, ctx.time, SAPSTRIDE_LASTS_S, { msPct: SAPSTRIDE_SPEED });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/item_passives.ts lom-b/src/sim/content/item_passives.ts
---- lom-a/src/sim/content/item_passives.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/item_passives.ts	2026-12-30 11:28:59.441616023 +0000
 +++ lom-b/src/sim/content/item_passives.ts	2026-12-30 10:06:18.838320260 +0000
 @@ -84,8 +84,8 @@
  
@@ -5165,7 +5165,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      if (target.kind !== 'champion') return;
      addStatus(self, {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/items.ts lom-b/src/sim/content/items.ts
---- lom-a/src/sim/content/items.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/items.ts	2026-12-30 11:28:59.441696624 +0000
 +++ lom-b/src/sim/content/items.ts	2026-12-30 10:06:18.838079709 +0000
 @@ -43,14 +43,14 @@
  export const THRONGBREAKER_RELEASED: boolean = true;
@@ -5389,7 +5389,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      tier: 1,
      stats: {},
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/rings.ts lom-b/src/sim/content/rings.ts
---- lom-a/src/sim/content/rings.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/rings.ts	2026-12-30 11:28:59.443956092 +0000
 +++ lom-b/src/sim/content/rings.ts	2026-12-30 11:08:58.823033240 +0000
 @@ -31,21 +31,26 @@
  }
@@ -5427,7 +5427,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  };
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/sigils.ts lom-b/src/sim/content/sigils.ts
---- lom-a/src/sim/content/sigils.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/sigils.ts	2026-12-30 11:28:59.444832145 +0000
 +++ lom-b/src/sim/content/sigils.ts	2026-12-30 10:06:18.838571878 +0000
 @@ -17,7 +17,7 @@
  // sigil read as a downgrade (gap analysis).
@@ -5475,9 +5475,9 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    castRange: 0,
    spec: {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/skins.ts lom-b/src/sim/content/skins.ts
---- lom-a/src/sim/content/skins.ts	2026-12-30 09:47:55.000000000 +0000
-+++ lom-b/src/sim/content/skins.ts	2026-12-30 10:06:18.839082826 +0000
-@@ -60,121 +60,121 @@
+--- lom-a/src/sim/content/skins.ts	2026-12-30 11:28:59.444965184 +0000
++++ lom-b/src/sim/content/skins.ts	2026-12-30 11:28:24.283252524 +0000
+@@ -64,124 +64,124 @@
  
  export const SKINS: Readonly<Record<string, readonly SkinDef[]>> = {
    korrath: [
@@ -5527,12 +5527,15 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 -    { name: 'Ghostedge', body: 0x9aa8b0, accent: 0xe8f0f5 },
 -    { name: 'Crimson Hour', body: 0x5c2430, accent: 0xe86a6a },
 -    { name: 'Gloamglass', body: 0x2b1a40, accent: 0xe0a8ff },
--    earned('Sunfang', [0x0b0906, 0x1d1810, 0xffd23a], [0x8a6200, 0xffdc12, 0xfffbd0]),
+-    earned('Sunfang', [0x0b0906, 0x1d1810, 0xffd23a], [0x8a6200, 0xffdc12, 0xfffbd0], {
 +    { name: 'Padrão', body: null, accent: 0x9a63d8 },
 +    { name: 'Lâmina Fantasma', body: 0x9aa8b0, accent: 0xe8f0f5 },
 +    { name: 'Hora Carmesim', body: 0x5c2430, accent: 0xe86a6a },
 +    { name: 'Vidro Crepuscular', body: 0x2b1a40, accent: 0xe0a8ff },
-+    earned('Presa do Sol', [0x0b0906, 0x1d1810, 0xffd23a], [0x8a6200, 0xffdc12, 0xfffbd0]),
++    earned('Presa do Sol', [0x0b0906, 0x1d1810, 0xffd23a], [0x8a6200, 0xffdc12, 0xfffbd0], {
+       metal: 0xffc02c,
+       painted: SUNFANG,
+     }),
    ],
    elowen: [
 -    { name: 'Default', body: null, accent: 0xbfe4f0 },
@@ -5669,7 +5672,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        painted: CANDLEBONE,
      }),
    ],
-@@ -184,7 +184,7 @@
+@@ -191,7 +191,7 @@
  // index falls back to the default look).
  export function skinOf(championId: string | null, index: number): SkinDef {
    const list = championId ? SKINS[championId] : undefined;
@@ -5679,7 +5682,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
  // One house bot's seat in this many wears the earned skin.
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/sounds.ts lom-b/src/sim/content/sounds.ts
---- lom-a/src/sim/content/sounds.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/content/sounds.ts	2026-12-30 11:28:59.445221699 +0000
 +++ lom-b/src/sim/content/sounds.ts	2026-12-30 11:03:45.734123107 +0000
 @@ -28,99 +28,99 @@
  
@@ -5904,7 +5907,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    },
  ] as const;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/forge/bounds.ts lom-b/src/sim/forge/bounds.ts
---- lom-a/src/sim/forge/bounds.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/forge/bounds.ts	2026-12-30 11:28:59.452422915 +0000
 +++ lom-b/src/sim/forge/bounds.ts	2026-12-30 11:03:16.094033281 +0000
 @@ -138,15 +138,15 @@
  
@@ -6173,7 +6176,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    }
    return errors;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/forge/burst.ts lom-b/src/sim/forge/burst.ts
---- lom-a/src/sim/forge/burst.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/forge/burst.ts	2026-12-30 11:28:59.452664016 +0000
 +++ lom-b/src/sim/forge/burst.ts	2026-12-30 11:01:32.692668426 +0000
 @@ -189,17 +189,17 @@
      if (hit > cap) {
@@ -6200,7 +6203,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    }
    return errors;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/forge/envelopes.ts lom-b/src/sim/forge/envelopes.ts
---- lom-a/src/sim/forge/envelopes.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/forge/envelopes.ts	2026-12-30 11:28:59.452947722 +0000
 +++ lom-b/src/sim/forge/envelopes.ts	2026-12-30 11:01:32.692327376 +0000
 @@ -23,9 +23,9 @@
  };
@@ -6227,7 +6230,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      }
    }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/forge/fresh_draft.ts lom-b/src/sim/forge/fresh_draft.ts
---- lom-a/src/sim/forge/fresh_draft.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/forge/fresh_draft.ts	2026-12-30 11:28:59.453211057 +0000
 +++ lom-b/src/sim/forge/fresh_draft.ts	2026-12-30 11:01:32.692997122 +0000
 @@ -13,12 +13,12 @@
  export function freshDraftDef(id: string): ForgedChampionDef {
@@ -6281,7 +6284,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          cooldown: 60,
          castRange: 8,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/forge/passive_templates.ts lom-b/src/sim/forge/passive_templates.ts
---- lom-a/src/sim/forge/passive_templates.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/forge/passive_templates.ts	2026-12-30 11:28:59.453329855 +0000
 +++ lom-b/src/sim/forge/passive_templates.ts	2026-12-30 11:01:32.693482723 +0000
 @@ -45,7 +45,7 @@
  const CARAPACE_LINGER_S = 6;
@@ -6466,7 +6469,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    },
  ];
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/forge/validate.ts lom-b/src/sim/forge/validate.ts
---- lom-a/src/sim/forge/validate.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/forge/validate.ts	2026-12-30 11:28:59.453916975 +0000
 +++ lom-b/src/sim/forge/validate.ts	2026-12-30 11:03:16.093033281 +0000
 @@ -79,28 +79,28 @@
    required: boolean,
@@ -6562,7 +6565,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        }
        break;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/playbook/patch.ts lom-b/src/sim/playbook/patch.ts
---- lom-a/src/sim/playbook/patch.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/playbook/patch.ts	2026-12-30 11:28:59.473012953 +0000
 +++ lom-b/src/sim/playbook/patch.ts	2026-12-30 11:01:12.217033295 +0000
 @@ -78,11 +78,11 @@
      case 'add': {
@@ -6609,7 +6612,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        const next: Record<string, unknown> = { ...plays[at]! };
        for (const key of ['when', 'do', 'enabled'] as const) {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/playbook/validate.ts lom-b/src/sim/playbook/validate.ts
---- lom-a/src/sim/playbook/validate.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/playbook/validate.ts	2026-12-30 11:28:59.473538141 +0000
 +++ lom-b/src/sim/playbook/validate.ts	2026-12-30 11:01:12.216756117 +0000
 @@ -95,11 +95,11 @@
    const v = raw[field];
@@ -7024,7 +7027,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  }
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/spell_look.ts lom-b/src/sim/spell_look.ts
---- lom-a/src/sim/spell_look.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/sim/spell_look.ts	2026-12-30 11:28:59.491315152 +0000
 +++ lom-b/src/sim/spell_look.ts	2026-12-30 11:03:52.013421476 +0000
 @@ -154,7 +154,7 @@
    }
@@ -7084,7 +7087,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    }
    for (const key of ['cast', 'impact', 'detonate'] as const) {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/academy.ts lom-b/src/ui/academy.ts
---- lom-a/src/ui/academy.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/academy.ts	2026-12-30 11:28:59.502502404 +0000
 +++ lom-b/src/ui/academy.ts	2026-12-30 11:01:04.743545881 +0000
 @@ -68,6 +68,7 @@
    TRIGGER_KINDS,
@@ -8278,7 +8281,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          briefing = null;
          renderMain();
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/academy_steps.ts lom-b/src/ui/academy_steps.ts
---- lom-a/src/ui/academy_steps.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/academy_steps.ts	2026-12-30 11:28:59.502563806 +0000
 +++ lom-b/src/ui/academy_steps.ts	2026-12-30 10:14:15.116231858 +0000
 @@ -20,28 +20,28 @@
  export const STEPS: readonly Step[] = [
@@ -8381,7 +8384,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +  stillward: 'Uma cúpula por dois segundos que para os tiros vindos de fora dela.',
  };
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/account_drawer.ts lom-b/src/ui/account_drawer.ts
---- lom-a/src/ui/account_drawer.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/account_drawer.ts	2026-12-30 11:28:59.507067037 +0000
 +++ lom-b/src/ui/account_drawer.ts	2026-12-30 10:06:58.220569102 +0000
 @@ -24,17 +24,17 @@
  export function openAccountDrawer(host: HTMLElement, opts: AccountDrawerOptions): Drawer {
@@ -8417,7 +8420,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    );
    return d;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/afk_warn.ts lom-b/src/ui/afk_warn.ts
---- lom-a/src/ui/afk_warn.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/afk_warn.ts	2026-12-30 11:28:59.507188279 +0000
 +++ lom-b/src/ui/afk_warn.ts	2026-12-30 10:07:00.295222117 +0000
 @@ -2,14 +2,14 @@
  // champion to a bot (server/afk.ts): a toast held until the sweep would
@@ -8438,7 +8441,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  // The tab's title while the warning stands, and back once it is over;
  // never marked twice.
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/allies.ts lom-b/src/ui/allies.ts
---- lom-a/src/ui/allies.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/allies.ts	2026-12-30 11:28:59.507517973 +0000
 +++ lom-b/src/ui/allies.ts	2026-12-30 10:07:00.296834069 +0000
 @@ -45,11 +45,11 @@
        const { hp, label: text } = allyVitals(u, time);
@@ -8466,7 +8469,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    update(rows: readonly ScoreRow[], units: ReadonlyMap<number, Readonly<Unit>>, time: number) {
      const seats = allySeats(rows, this.team, this.self);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/anim_preview.ts lom-b/src/ui/anim_preview.ts
---- lom-a/src/ui/anim_preview.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/anim_preview.ts	2026-12-30 11:28:59.507590181 +0000
 +++ lom-b/src/ui/anim_preview.ts	2026-12-30 11:00:51.793315099 +0000
 @@ -15,6 +15,33 @@
  
@@ -8566,7 +8569,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
    const clock = new THREE.Clock();
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/auth.ts lom-b/src/ui/auth.ts
---- lom-a/src/ui/auth.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/auth.ts	2026-12-30 11:28:59.508132895 +0000
 +++ lom-b/src/ui/auth.ts	2026-12-30 10:07:03.112197579 +0000
 @@ -103,16 +103,16 @@
        body: JSON.stringify(mode === 'login' ? { name, password } : { name, password, email }),
@@ -8703,7 +8706,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      }
      busy = true;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/balances.ts lom-b/src/ui/balances.ts
---- lom-a/src/ui/balances.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/balances.ts	2026-12-30 11:28:59.508211633 +0000
 +++ lom-b/src/ui/balances.ts	2026-12-30 10:06:58.622797178 +0000
 @@ -23,7 +23,7 @@
  // mark is that the word stops being printed, not that it stops existing:
@@ -8733,7 +8736,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    if (value) value.textContent = format(n);
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/bot_page.ts lom-b/src/ui/bot_page.ts
---- lom-a/src/ui/bot_page.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/bot_page.ts	2026-12-30 11:28:59.508294697 +0000
 +++ lom-b/src/ui/bot_page.ts	2026-12-30 11:00:49.179330121 +0000
 @@ -94,7 +94,7 @@
      });
@@ -8897,7 +8900,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/champion_goal.ts lom-b/src/ui/champion_goal.ts
---- lom-a/src/ui/champion_goal.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/champion_goal.ts	2026-12-30 11:28:59.508775408 +0000
 +++ lom-b/src/ui/champion_goal.ts	2026-12-30 11:00:52.955335688 +0000
 @@ -4,22 +4,35 @@
  // One repeatable move per kit. Each works at landing, before an ultimate,
@@ -8991,7 +8994,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +  return `Sua escolha foi pega. Você está jogando de ${name.split(',')[0]}. Termine para ganhar maestria.`;
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/chip_text.ts lom-b/src/ui/chip_text.ts
---- lom-a/src/ui/chip_text.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/chip_text.ts	2026-12-30 11:28:59.508984582 +0000
 +++ lom-b/src/ui/chip_text.ts	2026-12-30 11:08:58.827033240 +0000
 @@ -26,27 +26,27 @@
  // slow's share, the shield's points or the mark's stacks past one, and the
@@ -9119,7 +9122,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    };
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/coach_bar.ts lom-b/src/ui/coach_bar.ts
---- lom-a/src/ui/coach_bar.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/coach_bar.ts	2026-12-30 11:28:59.509068457 +0000
 +++ lom-b/src/ui/coach_bar.ts	2026-12-30 10:07:00.295564421 +0000
 @@ -64,22 +64,22 @@
  }
@@ -9205,7 +9208,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    const hint = document.createElement('div');
    hint.className = 'coach-hint';
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/commons_panel.ts lom-b/src/ui/commons_panel.ts
---- lom-a/src/ui/commons_panel.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/commons_panel.ts	2026-12-30 11:28:59.509329619 +0000
 +++ lom-b/src/ui/commons_panel.ts	2026-12-30 10:06:59.413707557 +0000
 @@ -108,9 +108,9 @@
    list.setAttribute('role', 'log');
@@ -9335,7 +9338,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        draw();
        tell(until ? mutedWords(until, Date.now()) : message);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/commons_rows.ts lom-b/src/ui/commons_rows.ts
---- lom-a/src/ui/commons_rows.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/commons_rows.ts	2026-12-30 11:28:59.509430140 +0000
 +++ lom-b/src/ui/commons_rows.ts	2026-12-30 10:14:53.465374308 +0000
 @@ -18,14 +18,14 @@
  const NAMES: Partial<Record<Place, string>> = {
@@ -9406,7 +9409,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +  return `Você não pode escrever até ${day}${time}.`;
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/community.ts lom-b/src/ui/community.ts
---- lom-a/src/ui/community.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/community.ts	2026-12-30 11:28:59.509612994 +0000
 +++ lom-b/src/ui/community.ts	2026-12-30 10:09:52.203836846 +0000
 @@ -30,6 +30,7 @@
  import './community.css';
@@ -9893,7 +9896,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          opts.greet?.();
          bubble.textContent = '';
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/community_highlights.ts lom-b/src/ui/community_highlights.ts
---- lom-a/src/ui/community_highlights.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/community_highlights.ts	2026-12-30 11:28:59.509707866 +0000
 +++ lom-b/src/ui/community_highlights.ts	2026-12-30 11:08:58.826033240 +0000
 @@ -13,19 +13,19 @@
  
@@ -10085,7 +10088,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    );
    return box;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/dain_follow.ts lom-b/src/ui/dain_follow.ts
---- lom-a/src/ui/dain_follow.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/dain_follow.ts	2026-12-30 11:28:59.510188717 +0000
 +++ lom-b/src/ui/dain_follow.ts	2026-12-30 11:01:35.108561581 +0000
 @@ -17,7 +17,7 @@
    second: boolean,
@@ -10118,7 +10121,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +        : 'E · Fortalece o próximo golpe';
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/describe.ts lom-b/src/ui/describe.ts
---- lom-a/src/ui/describe.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/describe.ts	2026-12-30 11:28:59.510279443 +0000
 +++ lom-b/src/ui/describe.ts	2026-12-30 10:07:43.624802677 +0000
 @@ -37,6 +37,12 @@
    true: 'tt-true',
@@ -10641,7 +10644,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    return lines;
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/describe_look.ts lom-b/src/ui/describe_look.ts
---- lom-a/src/ui/describe_look.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/describe_look.ts	2026-12-30 11:28:59.510385632 +0000
 +++ lom-b/src/ui/describe_look.ts	2026-12-30 11:01:35.108342079 +0000
 @@ -11,34 +11,34 @@
  
@@ -10694,7 +10697,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    return `${parts.join('; ')}.`;
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/discord_entry.ts lom-b/src/ui/discord_entry.ts
---- lom-a/src/ui/discord_entry.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/discord_entry.ts	2026-12-30 11:28:59.510472522 +0000
 +++ lom-b/src/ui/discord_entry.ts	2026-12-30 10:06:59.498349890 +0000
 @@ -82,16 +82,16 @@
    ensureCss();
@@ -10717,7 +10720,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      window.location.assign('/api/discord/start');
    });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/discord_welcome.ts lom-b/src/ui/discord_welcome.ts
---- lom-a/src/ui/discord_welcome.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/discord_welcome.ts	2026-12-30 11:28:59.514931878 +0000
 +++ lom-b/src/ui/discord_welcome.ts	2026-12-30 10:06:59.499435311 +0000
 @@ -57,14 +57,14 @@
  } {
@@ -10741,7 +10744,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  }
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/duel_feedback.ts lom-b/src/ui/duel_feedback.ts
---- lom-a/src/ui/duel_feedback.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/duel_feedback.ts	2026-12-30 11:28:59.515164557 +0000
 +++ lom-b/src/ui/duel_feedback.ts	2026-12-30 10:06:58.890802137 +0000
 @@ -21,62 +21,62 @@
    kill: 5,
@@ -10892,7 +10895,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        best = { text, style: 'kill', targetId: kill };
        power = PRIORITY.kill;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/earned_pick.ts lom-b/src/ui/earned_pick.ts
---- lom-a/src/ui/earned_pick.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/earned_pick.ts	2026-12-30 11:28:59.515390315 +0000
 +++ lom-b/src/ui/earned_pick.ts	2026-12-30 10:06:58.891369920 +0000
 @@ -29,11 +29,11 @@
    state: Pick<EarnedState, 'takedowns' | 'goal'> & { per?: number },
@@ -10909,7 +10912,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
  // The skin a match is asked with while a locked one is on the turning body:
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/email_status.ts lom-b/src/ui/email_status.ts
---- lom-a/src/ui/email_status.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/email_status.ts	2026-12-30 11:28:59.515460300 +0000
 +++ lom-b/src/ui/email_status.ts	2026-12-30 10:06:58.371536136 +0000
 @@ -65,9 +65,9 @@
      });
@@ -10998,7 +11001,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      change.addEventListener('click', () => {
        change.replaceWith(row);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/feedback_box.ts lom-b/src/ui/feedback_box.ts
---- lom-a/src/ui/feedback_box.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/feedback_box.ts	2026-12-30 11:28:59.515929764 +0000
 +++ lom-b/src/ui/feedback_box.ts	2026-12-30 10:06:59.491212156 +0000
 @@ -15,19 +15,19 @@
  // never the thing a player meets.
@@ -11028,7 +11031,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  export const NUDGE_FROM = 3;
  export const NUDGE_HOLD = 16;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/first_landing.ts lom-b/src/ui/first_landing.ts
---- lom-a/src/ui/first_landing.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/first_landing.ts	2026-12-30 11:28:59.516018417 +0000
 +++ lom-b/src/ui/first_landing.ts	2026-12-30 10:06:59.336550351 +0000
 @@ -89,51 +89,51 @@
  // The one line on screen, twelve words at most.
@@ -11125,7 +11128,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  }
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/first_landing_view.ts lom-b/src/ui/first_landing_view.ts
---- lom-a/src/ui/first_landing_view.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/first_landing_view.ts	2026-12-30 11:28:59.516202002 +0000
 +++ lom-b/src/ui/first_landing_view.ts	2026-12-30 10:06:59.336881749 +0000
 @@ -114,7 +114,7 @@
      this.top.append(dots, this.line);
@@ -11137,7 +11140,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      this.root.append(svg, this.top, skip);
      stage.classList.add('fl-stage');
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/first_steps.ts lom-b/src/ui/first_steps.ts
---- lom-a/src/ui/first_steps.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/first_steps.ts	2026-12-30 11:28:59.516416854 +0000
 +++ lom-b/src/ui/first_steps.ts	2026-12-30 10:11:26.539131340 +0000
 @@ -296,37 +296,37 @@
  // two thumbs (game/settings.ts touchScheme).
@@ -11198,7 +11201,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    return TOUCH[id] ?? MOUSE[id];
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/five_wait.ts lom-b/src/ui/five_wait.ts
---- lom-a/src/ui/five_wait.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/five_wait.ts	2026-12-30 11:28:59.520664152 +0000
 +++ lom-b/src/ui/five_wait.ts	2026-12-30 10:06:58.892000818 +0000
 @@ -10,8 +10,8 @@
  
@@ -11221,7 +11224,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +  return { title: `Comprar ${item.name}`, line: `${item.cost} de ouro. ${more} para o resto.` };
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/forge_budget_view.ts lom-b/src/ui/forge_budget_view.ts
---- lom-a/src/ui/forge_budget_view.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/forge_budget_view.ts	2026-12-30 11:28:59.520773576 +0000
 +++ lom-b/src/ui/forge_budget_view.ts	2026-12-30 11:00:51.793844813 +0000
 @@ -87,8 +87,8 @@
  }
@@ -11311,7 +11314,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    }
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/forge_chat.ts lom-b/src/ui/forge_chat.ts
---- lom-a/src/ui/forge_chat.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/forge_chat.ts	2026-12-30 11:28:59.520876640 +0000
 +++ lom-b/src/ui/forge_chat.ts	2026-12-30 11:00:51.792888208 +0000
 @@ -165,13 +165,28 @@
    changed?(): void;
@@ -11376,7 +11379,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        state.turns.length = 0;
        opts.changed?.();
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/forge_editor.ts lom-b/src/ui/forge_editor.ts
---- lom-a/src/ui/forge_editor.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/forge_editor.ts	2026-12-30 11:28:59.520997151 +0000
 +++ lom-b/src/ui/forge_editor.ts	2026-12-30 11:03:16.133033281 +0000
 @@ -51,6 +51,7 @@
  import { chatPanel, chatStream, newChatState, type SavedChats } from './forge_chat';
@@ -13624,7 +13627,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        );
      }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/forge_kit.ts lom-b/src/ui/forge_kit.ts
---- lom-a/src/ui/forge_kit.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/forge_kit.ts	2026-12-30 11:28:59.521086965 +0000
 +++ lom-b/src/ui/forge_kit.ts	2026-12-30 11:03:16.105033281 +0000
 @@ -27,6 +27,117 @@
  // builds always fits.
@@ -13993,7 +13996,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    }
    box.append(fields);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/forge_progress.ts lom-b/src/ui/forge_progress.ts
---- lom-a/src/ui/forge_progress.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/forge_progress.ts	2026-12-30 11:28:59.521184161 +0000
 +++ lom-b/src/ui/forge_progress.ts	2026-12-30 11:08:58.828033240 +0000
 @@ -60,31 +60,37 @@
    const buildCost =
@@ -14041,7 +14044,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    const needed = steps.filter((s) => !s.optional);
    const missing = needed.filter((s) => !s.done);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/fray_choice.ts lom-b/src/ui/fray_choice.ts
---- lom-a/src/ui/fray_choice.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/fray_choice.ts	2026-12-30 11:28:59.522218933 +0000
 +++ lom-b/src/ui/fray_choice.ts	2026-12-30 11:01:35.106441805 +0000
 @@ -12,7 +12,7 @@
  ): { remove(): void } {
@@ -14053,7 +14056,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    back.addEventListener('click', opts.onBack);
    card.append(frayBand(opts.onPick), back);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/fray_end.ts lom-b/src/ui/fray_end.ts
---- lom-a/src/ui/fray_end.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/fray_end.ts	2026-12-30 11:28:59.522414706 +0000
 +++ lom-b/src/ui/fray_end.ts	2026-12-30 10:05:56.021052341 +0000
 @@ -38,23 +38,23 @@
    groups: FrayEndGroup[];
@@ -14111,7 +14114,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      hero: r.won ? pictured(own, true) : pictured(r.table[0], true),
      groups: [{ tone: 'none', score: null, seats }],
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/fray_goals.ts lom-b/src/ui/fray_goals.ts
---- lom-a/src/ui/fray_goals.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/fray_goals.ts	2026-12-30 11:28:59.526929034 +0000
 +++ lom-b/src/ui/fray_goals.ts	2026-12-30 11:01:35.106684670 +0000
 @@ -27,8 +27,8 @@
  };
@@ -14125,7 +14128,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  export interface FrayGoal {
    key: string;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/fray_hud.ts lom-b/src/ui/fray_hud.ts
---- lom-a/src/ui/fray_hud.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/fray_hud.ts	2026-12-30 11:28:59.527148162 +0000
 +++ lom-b/src/ui/fray_hud.ts	2026-12-30 10:07:09.434930588 +0000
 @@ -511,12 +511,12 @@
  
@@ -14143,7 +14146,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      const side = this.side();
      if (side === null) return { text, tone: '' };
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/fray_screen.ts lom-b/src/ui/fray_screen.ts
---- lom-a/src/ui/fray_screen.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/fray_screen.ts	2026-12-30 11:28:59.527647531 +0000
 +++ lom-b/src/ui/fray_screen.ts	2026-12-30 11:01:35.106988500 +0000
 @@ -135,9 +135,9 @@
    told: FrayTold | null;
@@ -14219,7 +14222,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
  // The panel while something large is said: its small line waits, and the bar
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/fray_text.ts lom-b/src/ui/fray_text.ts
---- lom-a/src/ui/fray_text.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/fray_text.ts	2026-12-30 11:28:59.527740500 +0000
 +++ lom-b/src/ui/fray_text.ts	2026-12-30 10:05:46.106436445 +0000
 @@ -7,13 +7,13 @@
  import type { FrayGame } from '../sim/content/bouts/games';
@@ -14254,7 +14257,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
  // Words, as the page counts them: a token with a letter in it. A number, a
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/fray_told.ts lom-b/src/ui/fray_told.ts
---- lom-a/src/ui/fray_told.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/fray_told.ts	2026-12-30 11:28:59.528058587 +0000
 +++ lom-b/src/ui/fray_told.ts	2026-12-30 11:01:35.107374093 +0000
 @@ -97,17 +97,17 @@
  // What the role is worth, to who has it and to the rest: said each time it
@@ -14353,7 +14356,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            'objective_lost',
            2,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/friends.ts lom-b/src/ui/friends.ts
---- lom-a/src/ui/friends.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/friends.ts	2026-12-30 11:28:59.528282994 +0000
 +++ lom-b/src/ui/friends.ts	2026-12-30 10:06:58.448349095 +0000
 @@ -20,17 +20,17 @@
    const body = document.createElement('div');
@@ -14467,7 +14470,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      if (panel.open) void update();
    };
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/gallery.ts lom-b/src/ui/gallery.ts
---- lom-a/src/ui/gallery.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/gallery.ts	2026-12-30 11:28:59.528419358 +0000
 +++ lom-b/src/ui/gallery.ts	2026-12-30 10:10:21.616119439 +0000
 @@ -10,6 +10,7 @@
  import type { ForgedChampionDef } from '../sim/forge/forged_def';
@@ -14638,7 +14641,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        card.addEventListener('click', () => renderDetail(entry));
        cards.set(entry.id, card);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/home_panels.ts lom-b/src/ui/home_panels.ts
---- lom-a/src/ui/home_panels.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/home_panels.ts	2026-12-30 11:28:59.528797836 +0000
 +++ lom-b/src/ui/home_panels.ts	2026-12-30 11:00:06.166043710 +0000
 @@ -14,6 +14,7 @@
  import type { Places } from './ladder_card';
@@ -14719,7 +14722,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        body.append(el('div', 'hm-card-name', f.name), role);
        card.append(body);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/home_screen.ts lom-b/src/ui/home_screen.ts
---- lom-a/src/ui/home_screen.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/home_screen.ts	2026-12-30 11:28:59.528927860 +0000
 +++ lom-b/src/ui/home_screen.ts	2026-12-30 09:53:24.588726000 +0000
 @@ -312,17 +312,17 @@
      const barSections: HomeSection[] = [
@@ -14746,7 +14749,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        },
      ];
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/home_tiles.ts lom-b/src/ui/home_tiles.ts
---- lom-a/src/ui/home_tiles.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/home_tiles.ts	2026-12-30 11:28:59.529122803 +0000
 +++ lom-b/src/ui/home_tiles.ts	2026-12-30 09:53:24.587495271 +0000
 @@ -32,10 +32,10 @@
  export const PLAY_TILES: readonly PlayTile[] = [
@@ -14817,7 +14820,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      accent: '#6fb08a',
      tall: true,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/hud.ts lom-b/src/ui/hud.ts
---- lom-a/src/ui/hud.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/hud.ts	2026-12-30 11:28:59.529214320 +0000
 +++ lom-b/src/ui/hud.ts	2026-12-30 11:02:15.422033288 +0000
 @@ -593,7 +593,7 @@
  .hud-card.suggested { border-color: #ffd94a;
@@ -15554,7 +15557,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          const body = document.createElement('div');
          renderScoreboardTeam(body, rows, t, this.selfId);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/human_arrival.ts lom-b/src/ui/human_arrival.ts
---- lom-a/src/ui/human_arrival.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/human_arrival.ts	2026-12-30 11:28:59.529497524 +0000
 +++ lom-b/src/ui/human_arrival.ts	2026-12-30 10:06:58.892965878 +0000
 @@ -10,12 +10,12 @@
  }
@@ -15597,7 +15600,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      this.allies = allies;
      this.rivals = rivals;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/item_catalog.ts lom-b/src/ui/item_catalog.ts
---- lom-a/src/ui/item_catalog.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/item_catalog.ts	2026-12-30 11:28:59.529959577 +0000
 +++ lom-b/src/ui/item_catalog.ts	2026-12-30 10:07:00.296552806 +0000
 @@ -59,9 +59,9 @@
  }
@@ -15635,7 +15638,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      }
      row.append(slot);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/ladder_bots.ts lom-b/src/ui/ladder_bots.ts
---- lom-a/src/ui/ladder_bots.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/ladder_bots.ts	2026-12-30 11:28:59.530314840 +0000
 +++ lom-b/src/ui/ladder_bots.ts	2026-12-30 10:05:46.105394800 +0000
 @@ -69,7 +69,7 @@
      const small = document.createElement('small');
@@ -15658,7 +15661,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        const row = document.createElement('div');
        row.className = 'lb-bots';
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/ladder_box.ts lom-b/src/ui/ladder_box.ts
---- lom-a/src/ui/ladder_box.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/ladder_box.ts	2026-12-30 11:28:59.530441410 +0000
 +++ lom-b/src/ui/ladder_box.ts	2026-12-30 10:05:46.105139216 +0000
 @@ -56,10 +56,10 @@
      if (res.ok && typeof body.name === 'string') return { ok: true, name: body.name };
@@ -15674,7 +15677,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  }
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/ladder_card.ts lom-b/src/ui/ladder_card.ts
---- lom-a/src/ui/ladder_card.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/ladder_card.ts	2026-12-30 11:28:59.530540658 +0000
 +++ lom-b/src/ui/ladder_card.ts	2026-12-30 10:05:46.105784485 +0000
 @@ -41,10 +41,10 @@
  export type Places = Record<'hand' | 'bot' | 'arena' | 'forge', Place>;
@@ -15743,7 +15746,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    return box;
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/ladder_page.ts lom-b/src/ui/ladder_page.ts
---- lom-a/src/ui/ladder_page.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/ladder_page.ts	2026-12-30 11:28:59.530882050 +0000
 +++ lom-b/src/ui/ladder_page.ts	2026-12-30 10:07:04.621535950 +0000
 @@ -39,9 +39,9 @@
    me: LadderPlace | null;
@@ -16093,7 +16096,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      }
      const cta = await buildCta(way);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/landing.ts lom-b/src/ui/landing.ts
---- lom-a/src/ui/landing.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/landing.ts	2026-12-30 11:28:59.530983162 +0000
 +++ lom-b/src/ui/landing.ts	2026-12-30 11:04:21.914007228 +0000
 @@ -369,8 +369,8 @@
  
@@ -16188,7 +16191,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      barPlay.addEventListener('click', () => play(door('respawn')));
      bar.right.append(toSign, barPlay);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/landing_champions.ts lom-b/src/ui/landing_champions.ts
---- lom-a/src/ui/landing_champions.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/landing_champions.ts	2026-12-30 11:28:59.531086286 +0000
 +++ lom-b/src/ui/landing_champions.ts	2026-12-30 10:06:58.116789586 +0000
 @@ -6,7 +6,7 @@
  
@@ -16255,7 +16258,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +  return `${count} campeões, cada um com seu próprio kit.`;
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/landing_contribute.ts lom-b/src/ui/landing_contribute.ts
---- lom-a/src/ui/landing_contribute.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/landing_contribute.ts	2026-12-30 11:28:59.531175490 +0000
 +++ lom-b/src/ui/landing_contribute.ts	2026-12-30 11:00:49.180665876 +0000
 @@ -33,32 +33,32 @@
  
@@ -16304,7 +16307,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 -  'Open source under the MIT licence. Clone it, run one command, play.';
 +  'Código aberto sob a licença MIT, baseado no projeto Claude of Legends. Clone, rode um comando e jogue.';
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/landing_invite.ts lom-b/src/ui/landing_invite.ts
---- lom-a/src/ui/landing_invite.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/landing_invite.ts	2026-12-30 11:28:59.531487227 +0000
 +++ lom-b/src/ui/landing_invite.ts	2026-12-30 11:00:49.180342059 +0000
 @@ -11,13 +11,13 @@
  import type { LandingDoor, LandingPlay } from './landing_modes';
@@ -16399,7 +16402,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  export function codePlay(typed: string): LandingPlay | null {
    const code = normalizeJoinCode(typed);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/landing_ladder.ts lom-b/src/ui/landing_ladder.ts
---- lom-a/src/ui/landing_ladder.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/landing_ladder.ts	2026-12-30 11:28:59.531742420 +0000
 +++ lom-b/src/ui/landing_ladder.ts	2026-12-30 10:06:58.193310176 +0000
 @@ -7,18 +7,18 @@
  import { goalStep } from './royale_goal';
@@ -16523,7 +16526,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          goal.append(locate);
        } else goal.append(el('b', '', label));
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/landing_modes.ts lom-b/src/ui/landing_modes.ts
---- lom-a/src/ui/landing_modes.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/landing_modes.ts	2026-12-30 11:28:59.531835449 +0000
 +++ lom-b/src/ui/landing_modes.ts	2026-12-30 09:53:24.587815222 +0000
 @@ -50,26 +50,26 @@
  // The hero shortcut opens the same pick as Respawn on the Wanderseed card.
@@ -16639,7 +16642,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    },
  ];
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/landing_presence.ts lom-b/src/ui/landing_presence.ts
---- lom-a/src/ui/landing_presence.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/landing_presence.ts	2026-12-30 11:28:59.531939986 +0000
 +++ lom-b/src/ui/landing_presence.ts	2026-12-30 10:06:58.219411873 +0000
 @@ -46,22 +46,22 @@
      const n = r.soloPlaying;
@@ -16682,7 +16685,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    }
    return null;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/landing_preview/champions.ts lom-b/src/ui/landing_preview/champions.ts
---- lom-a/src/ui/landing_preview/champions.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/landing_preview/champions.ts	2026-12-30 11:28:59.532275920 +0000
 +++ lom-b/src/ui/landing_preview/champions.ts	2026-12-30 11:01:39.615800923 +0000
 @@ -6,6 +6,7 @@
  import { splitName } from '../landing_champions';
@@ -16756,7 +16759,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    for (const champion of CHAMPION_LIST) {
      const portrait = el('img', '');
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/landing_preview/ladder.ts lom-b/src/ui/landing_preview/ladder.ts
---- lom-a/src/ui/landing_preview/ladder.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/landing_preview/ladder.ts	2026-12-30 11:28:59.532589410 +0000
 +++ lom-b/src/ui/landing_preview/ladder.ts	2026-12-30 11:01:35.109000885 +0000
 @@ -11,10 +11,10 @@
    host.className = 'pg-sec preview-board';
@@ -16803,7 +16806,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    }
    void load();
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/landing_preview/modes.ts lom-b/src/ui/landing_preview/modes.ts
---- lom-a/src/ui/landing_preview/modes.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/landing_preview/modes.ts	2026-12-30 11:28:59.532908829 +0000
 +++ lom-b/src/ui/landing_preview/modes.ts	2026-12-30 11:01:35.109181684 +0000
 @@ -59,7 +59,7 @@
    const team = el('div', 'map-buttons');
@@ -16815,7 +16818,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
    grid.append(
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/landing_preview/preview.css lom-b/src/ui/landing_preview/preview.css
---- lom-a/src/ui/landing_preview/preview.css	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/landing_preview/preview.css	2026-12-30 11:28:59.533071973 +0000
 +++ lom-b/src/ui/landing_preview/preview.css	2026-12-30 11:01:21.646649271 +0000
 @@ -28,6 +28,8 @@
  .landing-preview .crest img {
@@ -16854,7 +16857,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  .landing-preview .preview-intro p {
    max-width: 39ch;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/landing_preview/preview.ts lom-b/src/ui/landing_preview/preview.ts
---- lom-a/src/ui/landing_preview/preview.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/landing_preview/preview.ts	2026-12-30 11:28:59.533202489 +0000
 +++ lom-b/src/ui/landing_preview/preview.ts	2026-12-30 11:01:35.109438906 +0000
 @@ -40,7 +40,7 @@
  function spotlight(hero: HTMLElement): () => void {
@@ -16933,7 +16936,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      discordLink(page),
      presence,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/lane_guide.ts lom-b/src/ui/lane_guide.ts
---- lom-a/src/ui/lane_guide.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/lane_guide.ts	2026-12-30 11:28:59.537997277 +0000
 +++ lom-b/src/ui/lane_guide.ts	2026-12-30 10:06:57.685084613 +0000
 @@ -43,37 +43,37 @@
    const where = lane ?? 'jungle';
@@ -16985,7 +16988,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        };
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/lane_select.ts lom-b/src/ui/lane_select.ts
---- lom-a/src/ui/lane_select.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/lane_select.ts	2026-12-30 11:28:59.538083146 +0000
 +++ lom-b/src/ui/lane_select.ts	2026-12-30 10:06:57.644417341 +0000
 @@ -17,10 +17,10 @@
  // A lane is always said in full: a bare "bot" is the owned bot (CONTEXT.md,
@@ -17034,7 +17037,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      return { lane, label: laneTitle(lane), who, own: lane === own };
    });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/lobby_view.ts lom-b/src/ui/lobby_view.ts
---- lom-a/src/ui/lobby_view.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/lobby_view.ts	2026-12-30 11:28:59.538435474 +0000
 +++ lom-b/src/ui/lobby_view.ts	2026-12-30 10:06:57.775673700 +0000
 @@ -12,33 +12,33 @@
  export type LobbyMsg = Extract<ServerMsg, { t: 'lobby' }>;
@@ -17151,7 +17154,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    };
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/map_cards.ts lom-b/src/ui/map_cards.ts
---- lom-a/src/ui/map_cards.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/map_cards.ts	2026-12-30 11:28:59.538645699 +0000
 +++ lom-b/src/ui/map_cards.ts	2026-12-30 10:06:58.116361643 +0000
 @@ -18,12 +18,12 @@
  export function orchardCard() {
@@ -17171,7 +17174,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +  return map(wanderseed, 'Wanderseed', 'Battle Royale', 'Até 50 jogadores · Solo, trios ou quintetos');
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/match_honors.ts lom-b/src/ui/match_honors.ts
---- lom-a/src/ui/match_honors.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/match_honors.ts	2026-12-30 11:28:59.538938338 +0000
 +++ lom-b/src/ui/match_honors.ts	2026-12-30 11:02:13.532694671 +0000
 @@ -11,7 +11,7 @@
  export function soloCrest(): HTMLElement {
@@ -17233,7 +17236,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      }
      if (mode === 'classic' && progress.missions) {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/match_lineup.ts lom-b/src/ui/match_lineup.ts
---- lom-a/src/ui/match_lineup.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/match_lineup.ts	2026-12-30 11:28:59.539138188 +0000
 +++ lom-b/src/ui/match_lineup.ts	2026-12-30 10:06:57.804029323 +0000
 @@ -3,12 +3,12 @@
  import { setPortrait } from './champion_art';
@@ -17286,7 +17289,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    );
    card.classList.add('match-loading');
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/menu.ts lom-b/src/ui/menu.ts
---- lom-a/src/ui/menu.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/menu.ts	2026-12-30 11:28:59.539222404 +0000
 +++ lom-b/src/ui/menu.ts	2026-12-30 11:01:33.802033293 +0000
 @@ -30,6 +30,7 @@
  import { resolveForgedChampion } from '../sim/forge/resolve';
@@ -17587,7 +17590,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    return new Promise((resolve) => {
      const { root, card } = screen(container);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/mission_summary.ts lom-b/src/ui/mission_summary.ts
---- lom-a/src/ui/mission_summary.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/mission_summary.ts	2026-12-30 11:28:59.544139395 +0000
 +++ lom-b/src/ui/mission_summary.ts	2026-12-30 10:06:57.804811579 +0000
 @@ -11,7 +11,7 @@
  export function missionHeading(state: MissionState) {
@@ -17626,7 +17629,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      stars.append(item('i', i < state.weekStars ? 'earned' : '', '★'));
    weekly.append(stars, item('span', '', label));
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/multikill.ts lom-b/src/ui/multikill.ts
---- lom-a/src/ui/multikill.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/multikill.ts	2026-12-30 11:28:59.544225495 +0000
 +++ lom-b/src/ui/multikill.ts	2026-12-30 10:07:00.294913543 +0000
 @@ -67,7 +67,7 @@
  
@@ -17665,7 +17668,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      spotlight: true,
      holdMs: 4200,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/news.ts lom-b/src/ui/news.ts
---- lom-a/src/ui/news.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/news.ts	2026-12-30 11:28:59.544551623 +0000
 +++ lom-b/src/ui/news.ts	2026-12-30 10:05:56.019311105 +0000
 @@ -57,35 +57,35 @@
  }
@@ -17721,7 +17724,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
  // The table, as the page reads it.
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/news_band.ts lom-b/src/ui/news_band.ts
---- lom-a/src/ui/news_band.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/news_band.ts	2026-12-30 11:28:59.565036144 +0000
 +++ lom-b/src/ui/news_band.ts	2026-12-30 10:05:56.019509483 +0000
 @@ -22,10 +22,10 @@
    if (latest.length === 0) return null;
@@ -17737,10 +17740,30 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    for (const entry of latest) {
      const card = el('button', 'pg-news');
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/news_entries.ts lom-b/src/ui/news_entries.ts
---- lom-a/src/ui/news_entries.ts	2026-12-30 09:47:55.000000000 +0000
-+++ lom-b/src/ui/news_entries.ts	2026-12-30 11:08:58.805033240 +0000
-@@ -48,1520 +48,1611 @@
+--- lom-a/src/ui/news_entries.ts	2026-12-30 11:28:59.565154781 +0000
++++ lom-b/src/ui/news_entries.ts	2026-12-30 11:28:26.616897261 +0000
+@@ -48,1533 +48,1624 @@
  export const NEWS: readonly NewsEntry[] = [
+   {
+     day: '2026-12-30',
+-    title: 'Fenn wears the sunrise',
++    title: 'Zico veste o nascer do sol',
+     body: [
+-      'Sunfang, the skin you can earn for Fenn, has a whole new costume: black cloth edged in ' +
+-        'gold, a cloak lined with it, and golden fangs on the straps across his chest. His eyes ' +
+-        'are still violet.',
+-      'Both his knives are now burning gold, in his hands and in the air when he throws them ' +
+-        'with Twin Fangs. Win takedowns with Fenn to unlock it.',
++      'Presa do Sol, a skin que você conquista para o Zico, tem roupa nova inteira: tecido ' +
++        'preto com bordas douradas, capa forrada de dourado e presas de ouro nas tiras do ' +
++        'peito. Os olhos continuam violetas.',
++      'As duas facas dele agora são ouro em chamas, nas mãos e no ar quando ele as joga ' +
++        'com as Presas Gêmeas. Vença abates com o Zico para desbloquear.',
+     ],
+     image: 'fenn-sunfang.webp',
+-    link: { label: 'See the champions', to: 'champions' },
++    link: { label: 'Ver os campeões', to: 'champions' },
+   },
    {
      day: '2026-12-30',
 -    title: 'Maera brings the sea with her',
@@ -20264,7 +20287,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    },
  ];
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/news_section.ts lom-b/src/ui/news_section.ts
---- lom-a/src/ui/news_section.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/news_section.ts	2026-12-30 11:28:59.565421481 +0000
 +++ lom-b/src/ui/news_section.ts	2026-12-30 10:05:56.019802263 +0000
 @@ -104,7 +104,7 @@
  
@@ -20288,7 +20311,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    let selected: HTMLElement | undefined;
    for (const entry of orderNews(allNews(), now)) {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/objective_line.ts lom-b/src/ui/objective_line.ts
---- lom-a/src/ui/objective_line.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/objective_line.ts	2026-12-30 11:28:59.565546248 +0000
 +++ lom-b/src/ui/objective_line.ts	2026-12-30 10:06:57.819982833 +0000
 @@ -48,13 +48,13 @@
      const aspect = clock.aspect ? ` ${ASPECTS[clock.aspect].name}` : '';
@@ -20324,7 +20347,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +  return `FÚRIA executa abaixo de ${line}%, golpes queimam ${burn}% ${clockText(until - time)}`;
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/opening_duel.ts lom-b/src/ui/opening_duel.ts
---- lom-a/src/ui/opening_duel.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/opening_duel.ts	2026-12-30 11:28:59.565655432 +0000
 +++ lom-b/src/ui/opening_duel.ts	2026-12-30 10:06:59.242627555 +0000
 @@ -58,22 +58,22 @@
  export function cacheWords(input: DuelInput, opening: boolean) {
@@ -20443,7 +20466,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            followStrike(world, u, world.units.get(id)!, this.frame, input, false);
          return id;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/opening_shop.ts lom-b/src/ui/opening_shop.ts
---- lom-a/src/ui/opening_shop.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/opening_shop.ts	2026-12-30 11:28:59.565763244 +0000
 +++ lom-b/src/ui/opening_shop.ts	2026-12-30 10:07:00.296053806 +0000
 @@ -38,7 +38,7 @@
  }
@@ -20482,7 +20505,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +  return `Loja fechada. ${touch ? 'Toque em Loja' : 'Aperte P'} para abrir de novo.`;
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/own_panel.ts lom-b/src/ui/own_panel.ts
---- lom-a/src/ui/own_panel.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/own_panel.ts	2026-12-30 11:28:59.565869173 +0000
 +++ lom-b/src/ui/own_panel.ts	2026-12-30 10:06:57.943820616 +0000
 @@ -9,17 +9,17 @@
  import { NAME_FIELD_MAX, nameSuggestion } from './points_text';
@@ -20631,7 +20654,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    return null;
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/own_panel_view.ts lom-b/src/ui/own_panel_view.ts
---- lom-a/src/ui/own_panel_view.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/own_panel_view.ts	2026-12-30 11:28:59.566046859 +0000
 +++ lom-b/src/ui/own_panel_view.ts	2026-12-30 10:06:57.947378591 +0000
 @@ -320,9 +320,9 @@
      const level = levelTile(own);
@@ -20646,7 +20669,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        }
      }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/pack_chip.ts lom-b/src/ui/pack_chip.ts
---- lom-a/src/ui/pack_chip.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/pack_chip.ts	2026-12-30 11:28:59.566162392 +0000
 +++ lom-b/src/ui/pack_chip.ts	2026-12-30 10:06:59.124252880 +0000
 @@ -15,11 +15,11 @@
    }
@@ -20665,7 +20688,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    };
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/page.ts lom-b/src/ui/page.ts
---- lom-a/src/ui/page.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/page.ts	2026-12-30 11:28:59.566255121 +0000
 +++ lom-b/src/ui/page.ts	2026-12-30 11:01:23.458673070 +0000
 @@ -162,8 +162,8 @@
  .pg.land .pg-hero { display: flex; flex-direction: column; align-items: center;
@@ -20732,7 +20755,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    foot.append(el('span', '', FOOT_LINE), links);
    return foot;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/password_reset.ts lom-b/src/ui/password_reset.ts
---- lom-a/src/ui/password_reset.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/password_reset.ts	2026-12-30 11:28:59.573290468 +0000
 +++ lom-b/src/ui/password_reset.ts	2026-12-30 10:07:03.112554135 +0000
 @@ -56,9 +56,9 @@
      });
@@ -20825,7 +20848,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          password.disabled = true;
          again.disabled = true;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/pause_menu.ts lom-b/src/ui/pause_menu.ts
---- lom-a/src/ui/pause_menu.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/pause_menu.ts	2026-12-30 11:28:59.573552662 +0000
 +++ lom-b/src/ui/pause_menu.ts	2026-12-30 10:07:00.297840100 +0000
 @@ -15,11 +15,11 @@
  import { pauseLayoutCss } from './pause_layout';
@@ -20904,7 +20927,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    const actions = div('hud-pause-card hud-pause-actions');
    if (parts.portrait) {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/pick_preview.ts lom-b/src/ui/pick_preview.ts
---- lom-a/src/ui/pick_preview.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/pick_preview.ts	2026-12-30 11:28:59.573859592 +0000
 +++ lom-b/src/ui/pick_preview.ts	2026-12-30 10:06:58.115637916 +0000
 @@ -21,7 +21,7 @@
    panel.hidden = true;
@@ -20963,7 +20986,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        }
      }, 110);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/picture_notice.ts lom-b/src/ui/picture_notice.ts
---- lom-a/src/ui/picture_notice.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/picture_notice.ts	2026-12-30 11:28:59.574274313 +0000
 +++ lom-b/src/ui/picture_notice.ts	2026-12-30 10:06:59.124407923 +0000
 @@ -32,7 +32,7 @@
    const line = document.createElement('div');
@@ -20975,7 +20998,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      'margin-top:12px;min-height:44px;min-width:120px;padding:0 18px;border-radius:22px;' +
      'border:1px solid #b89b3e;background:linear-gradient(180deg,#e8c862,#b8902e);' +
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/play_tiles.ts lom-b/src/ui/play_tiles.ts
---- lom-a/src/ui/play_tiles.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/play_tiles.ts	2026-12-30 11:28:59.574871399 +0000
 +++ lom-b/src/ui/play_tiles.ts	2026-12-30 10:06:58.093192533 +0000
 @@ -27,14 +27,14 @@
    const grid = el('div', 'map-choices');
@@ -21016,7 +21039,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    const submit = (): void => {
      const normalized = normalizeJoinCode(code.value);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/play_words.ts lom-b/src/ui/play_words.ts
---- lom-a/src/ui/play_words.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/play_words.ts	2026-12-30 11:28:59.575137638 +0000
 +++ lom-b/src/ui/play_words.ts	2026-12-30 10:06:58.092392791 +0000
 @@ -11,39 +11,39 @@
    // Spent in one decision: words would only blink on the plate.
@@ -21091,7 +21114,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
  export function playWords(playId: string): string {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/playbook_text.ts lom-b/src/ui/playbook_text.ts
---- lom-a/src/ui/playbook_text.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/playbook_text.ts	2026-12-30 11:28:59.575412099 +0000
 +++ lom-b/src/ui/playbook_text.ts	2026-12-30 11:00:39.422880169 +0000
 @@ -6,6 +6,7 @@
  import { CHAMPION_LIST, CHAMPIONS } from '../sim/content/champions';
@@ -22062,7 +22085,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    return parts.join('; ');
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/points_text.ts lom-b/src/ui/points_text.ts
---- lom-a/src/ui/points_text.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/points_text.ts	2026-12-30 11:28:59.575568944 +0000
 +++ lom-b/src/ui/points_text.ts	2026-12-30 10:06:58.088184188 +0000
 @@ -13,20 +13,20 @@
  // says only its number: the gold popping on the minion already says why.
@@ -22139,7 +22162,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
  // Under the place: the level the line's points stand at and how far the
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/profile_panel.ts lom-b/src/ui/profile_panel.ts
---- lom-a/src/ui/profile_panel.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/profile_panel.ts	2026-12-30 11:28:59.579994589 +0000
 +++ lom-b/src/ui/profile_panel.ts	2026-12-30 10:06:58.035001512 +0000
 @@ -99,7 +99,7 @@
    return e;
@@ -22282,7 +22305,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    return box;
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/progress_panel.ts lom-b/src/ui/progress_panel.ts
---- lom-a/src/ui/progress_panel.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/progress_panel.ts	2026-12-30 11:28:59.580531664 +0000
 +++ lom-b/src/ui/progress_panel.ts	2026-12-30 11:08:58.797033240 +0000
 @@ -16,7 +16,7 @@
    bar.max = target;
@@ -22381,7 +22404,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      if (crests.has(id)) name.append(soloCrest());
      line.append(portrait, info);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/queue_text.ts lom-b/src/ui/queue_text.ts
---- lom-a/src/ui/queue_text.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/queue_text.ts	2026-12-30 11:28:59.580653487 +0000
 +++ lom-b/src/ui/queue_text.ts	2026-12-30 10:06:57.948680988 +0000
 @@ -10,12 +10,12 @@
  }
@@ -22403,7 +22426,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    };
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/rally.ts lom-b/src/ui/rally.ts
---- lom-a/src/ui/rally.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/rally.ts	2026-12-30 11:28:59.581025344 +0000
 +++ lom-b/src/ui/rally.ts	2026-12-30 10:06:58.619059652 +0000
 @@ -181,23 +181,23 @@
      const between = linked && (status === 'open' || status === 'asked');
@@ -22474,7 +22497,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    }
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/range_steps.ts lom-b/src/ui/range_steps.ts
---- lom-a/src/ui/range_steps.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/range_steps.ts	2026-12-30 11:28:59.581198514 +0000
 +++ lom-b/src/ui/range_steps.ts	2026-12-30 11:01:35.107826031 +0000
 @@ -76,19 +76,19 @@
  }
@@ -22504,7 +22527,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
  export function rangeStepLine(id: RangeStepId, input: StepsInput): string {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/record_view.ts lom-b/src/ui/record_view.ts
---- lom-a/src/ui/record_view.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/record_view.ts	2026-12-30 11:28:59.581292785 +0000
 +++ lom-b/src/ui/record_view.ts	2026-12-30 10:07:03.113069779 +0000
 @@ -76,18 +76,18 @@
  }
@@ -22770,7 +22793,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      }
      table.append(hr);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/reload_notice.ts lom-b/src/ui/reload_notice.ts
---- lom-a/src/ui/reload_notice.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/reload_notice.ts	2026-12-30 11:28:59.581510532 +0000
 +++ lom-b/src/ui/reload_notice.ts	2026-12-30 10:06:58.562714726 +0000
 @@ -18,8 +18,8 @@
  ): void {
@@ -22784,7 +22807,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    window.setTimeout(reload, waitMs);
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/replay_bar.ts lom-b/src/ui/replay_bar.ts
---- lom-a/src/ui/replay_bar.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/replay_bar.ts	2026-12-30 11:28:59.581637542 +0000
 +++ lom-b/src/ui/replay_bar.ts	2026-12-30 10:06:58.560965718 +0000
 @@ -188,7 +188,7 @@
    const badge = document.createElement('span');
@@ -22920,7 +22943,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    setTime(0, false);
    // The bar is measured once it is in the document: the caller appends it
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/replay_notice.ts lom-b/src/ui/replay_notice.ts
---- lom-a/src/ui/replay_notice.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/replay_notice.ts	2026-12-30 11:28:59.581915930 +0000
 +++ lom-b/src/ui/replay_notice.ts	2026-12-30 10:07:03.112846604 +0000
 @@ -20,8 +20,8 @@
  ): ReplayRefusal {
@@ -22979,7 +23002,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +  return ROLE_PT[role] ?? role;
 +}
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/roster_browser.ts lom-b/src/ui/roster_browser.ts
---- lom-a/src/ui/roster_browser.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/roster_browser.ts	2026-12-30 11:28:59.583809589 +0000
 +++ lom-b/src/ui/roster_browser.ts	2026-12-30 10:10:21.615694360 +0000
 @@ -6,6 +6,7 @@
  import { fetchProgress, type Progress } from '../net/progress';
@@ -23029,7 +23052,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      body.appendChild(role);
      card.appendChild(body);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_burr.ts lom-b/src/ui/royale_burr.ts
---- lom-a/src/ui/royale_burr.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_burr.ts	2026-12-30 11:28:59.583982267 +0000
 +++ lom-b/src/ui/royale_burr.ts	2026-12-30 11:01:35.101559767 +0000
 @@ -46,7 +46,7 @@
  ): string | null {
@@ -23043,7 +23066,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +  return `${name} carrega seu Burr: derrube ele para dobrar`;
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_edges.ts lom-b/src/ui/royale_edges.ts
---- lom-a/src/ui/royale_edges.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_edges.ts	2026-12-30 11:28:59.584462858 +0000
 +++ lom-b/src/ui/royale_edges.ts	2026-12-30 11:01:35.101771414 +0000
 @@ -105,7 +105,7 @@
  // The arrow's line: the distance, and the seconds left while it counts; a
@@ -23055,7 +23078,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  function arrowLabel(t: Pick<EdgeTarget, 'kind' | 'distance' | 'secondsLeft'>): string {
    const name = NAMED[t.kind];
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_goal.ts lom-b/src/ui/royale_goal.ts
---- lom-a/src/ui/royale_goal.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_goal.ts	2026-12-30 11:28:59.584719202 +0000
 +++ lom-b/src/ui/royale_goal.ts	2026-12-30 10:05:56.020723307 +0000
 @@ -75,7 +75,7 @@
  
@@ -23089,7 +23112,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  }
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_goal_bar.ts lom-b/src/ui/royale_goal_bar.ts
---- lom-a/src/ui/royale_goal_bar.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_goal_bar.ts	2026-12-30 11:28:59.584842097 +0000
 +++ lom-b/src/ui/royale_goal_bar.ts	2026-12-30 11:01:35.102304795 +0000
 @@ -59,13 +59,13 @@
    ensureCss();
@@ -23108,7 +23131,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    const was = el('i', 'br-goal-was');
    now.style.width = pct(model.was);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_goal_line.ts lom-b/src/ui/royale_goal_line.ts
---- lom-a/src/ui/royale_goal_line.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_goal_line.ts	2026-12-30 11:28:59.585108115 +0000
 +++ lom-b/src/ui/royale_goal_line.ts	2026-12-30 11:01:35.102519027 +0000
 @@ -73,8 +73,8 @@
        const key = `${line.text}|${line.share}`;
@@ -23122,7 +23145,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        root.setAttribute('aria-label', lead !== null ? `${lead}. ${line.text}` : line.text);
      },
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_goal_lines.ts lom-b/src/ui/royale_goal_lines.ts
---- lom-a/src/ui/royale_goal_lines.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_goal_lines.ts	2026-12-30 11:28:59.585234845 +0000
 +++ lom-b/src/ui/royale_goal_lines.ts	2026-12-30 10:14:15.115798637 +0000
 @@ -29,7 +29,7 @@
  
@@ -23172,7 +23195,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  // The greeting's line, for an account that has played a battle royale
  // before; null for one that never has, which reads the planet's own words
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_grafts.ts lom-b/src/ui/royale_grafts.ts
---- lom-a/src/ui/royale_grafts.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_grafts.ts	2026-12-30 11:28:59.585322937 +0000
 +++ lom-b/src/ui/royale_grafts.ts	2026-12-30 11:01:35.102905902 +0000
 @@ -68,11 +68,11 @@
    };
@@ -23289,7 +23312,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
  // The cards wait this long after the champion lands, folded into the chip:
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_hud.ts lom-b/src/ui/royale_hud.ts
---- lom-a/src/ui/royale_hud.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_hud.ts	2026-12-30 11:28:59.585461485 +0000
 +++ lom-b/src/ui/royale_hud.ts	2026-12-30 10:07:17.039575021 +0000
 @@ -495,7 +495,7 @@
      this.feed = el('div', 'br-feed');
@@ -23362,7 +23385,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      card.append(el('div', 'br-end-kicker', kicker), el('h2', '', model.title), lines);
      if (id)
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_hud_grafts.ts lom-b/src/ui/royale_hud_grafts.ts
---- lom-a/src/ui/royale_hud_grafts.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_hud_grafts.ts	2026-12-30 11:28:59.585559983 +0000
 +++ lom-b/src/ui/royale_hud_grafts.ts	2026-12-30 11:01:35.103394008 +0000
 @@ -187,9 +187,9 @@
      const title = el('div', 'ttl', GRAFT_TITLE);
@@ -23388,7 +23411,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      for (const [i, card] of graftCards(offer, me).entries()) {
        const b = el('button', `br-graft ${card.grade}`);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_hud_moments.ts lom-b/src/ui/royale_hud_moments.ts
---- lom-a/src/ui/royale_hud_moments.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_hud_moments.ts	2026-12-30 11:28:59.585669577 +0000
 +++ lom-b/src/ui/royale_hud_moments.ts	2026-12-30 11:01:35.103858940 +0000
 @@ -548,12 +548,12 @@
      const who = (id: number, name: string, bot: boolean): HTMLElement => {
@@ -23440,7 +23463,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
    // The foe's arrow as a button, while a person plays the match: a tap or
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_hunted.ts lom-b/src/ui/royale_hunted.ts
---- lom-a/src/ui/royale_hunted.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_hunted.ts	2026-12-30 11:28:59.586109517 +0000
 +++ lom-b/src/ui/royale_hunted.ts	2026-12-30 11:01:35.104443787 +0000
 @@ -36,9 +36,9 @@
  };
@@ -23552,7 +23575,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            },
            near(n.killerId) || near(n.unitId),
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_modes.ts lom-b/src/ui/royale_modes.ts
---- lom-a/src/ui/royale_modes.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_modes.ts	2026-12-30 11:28:59.586477719 +0000
 +++ lom-b/src/ui/royale_modes.ts	2026-12-30 09:53:24.588132639 +0000
 @@ -21,15 +21,15 @@
  export const ROYALE_LABEL = 'Battle royale';
@@ -23601,7 +23624,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  // The Wanderseed's own pictures (public/art/royale/, made from the planet's
  // Blender previews, docs/planet.md): the globe seen from orbit, round on a
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_moments.ts lom-b/src/ui/royale_moments.ts
---- lom-a/src/ui/royale_moments.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_moments.ts	2026-12-30 11:28:59.586670758 +0000
 +++ lom-b/src/ui/royale_moments.ts	2026-12-30 11:01:35.104892689 +0000
 @@ -169,7 +169,7 @@
      const takedown = isTakedown(k);
@@ -23716,7 +23739,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
  // The score's weight, 0 to 3, as music.ts setMusicIntensity reads it: 0
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_pick.ts lom-b/src/ui/royale_pick.ts
---- lom-a/src/ui/royale_pick.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_pick.ts	2026-12-30 11:28:59.586813101 +0000
 +++ lom-b/src/ui/royale_pick.ts	2026-12-30 11:01:35.105273022 +0000
 @@ -66,19 +66,19 @@
    let progress: Progress | null = null;
@@ -23799,7 +23822,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +  return `Procurando uma equipe de ${crew === 3 ? 'três' : 'cinco'} para você, com bots nos lugares vazios.`;
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_pick_rules.ts lom-b/src/ui/royale_pick_rules.ts
---- lom-a/src/ui/royale_pick_rules.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_pick_rules.ts	2026-12-30 11:28:59.586921294 +0000
 +++ lom-b/src/ui/royale_pick_rules.ts	2026-12-30 11:01:35.105495299 +0000
 @@ -36,8 +36,8 @@
  export function guardHint(champion: ChampionDef | undefined): string {
@@ -23813,7 +23836,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
  // The champion a browser's first battle royale opens the quick pick on,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_result.ts lom-b/src/ui/royale_result.ts
---- lom-a/src/ui/royale_result.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_result.ts	2026-12-30 11:28:59.587218840 +0000
 +++ lom-b/src/ui/royale_result.ts	2026-12-30 10:06:09.054638609 +0000
 @@ -105,9 +105,9 @@
  
@@ -23976,7 +23999,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  }
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_return.ts lom-b/src/ui/royale_return.ts
---- lom-a/src/ui/royale_return.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_return.ts	2026-12-30 11:28:59.587339641 +0000
 +++ lom-b/src/ui/royale_return.ts	2026-12-30 11:01:35.105712066 +0000
 @@ -198,8 +198,8 @@
  // The wash's line under the recap while the globe shows: what to do with
@@ -23991,7 +24014,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +    : 'Clique no globo para escolher onde você volta';
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_steps.ts lom-b/src/ui/royale_steps.ts
---- lom-a/src/ui/royale_steps.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_steps.ts	2026-12-30 11:28:59.587535494 +0000
 +++ lom-b/src/ui/royale_steps.ts	2026-12-30 10:06:09.052772525 +0000
 @@ -271,35 +271,35 @@
    return hideGuide(s);
@@ -24056,7 +24079,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    if (input === 'thumbs') return THUMBS[id] ?? MOUSE[id];
    if (id === 'br_fight' && !leftClickMoves) return RIGHT_CLICK_FIGHT;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_text.ts lom-b/src/ui/royale_text.ts
---- lom-a/src/ui/royale_text.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_text.ts	2026-12-30 11:28:59.587661373 +0000
 +++ lom-b/src/ui/royale_text.ts	2026-12-30 10:06:20.636434834 +0000
 @@ -17,7 +17,7 @@
  import { CACHE_OPEN_S, MARK_SHOWN_S, type MarkKind } from '../sim/royale/types';
@@ -24401,7 +24424,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +  'Caixas, acampamentos e abates enchem esta bolsa com a próxima peça da sua build, equipada na hora.',
  ];
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_tiles.ts lom-b/src/ui/royale_tiles.ts
---- lom-a/src/ui/royale_tiles.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_tiles.ts	2026-12-30 11:28:59.587880081 +0000
 +++ lom-b/src/ui/royale_tiles.ts	2026-12-30 11:01:35.105932650 +0000
 @@ -22,7 +22,7 @@
    if (!actual && last === null) return null;
@@ -24424,7 +24447,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    card.append(variants);
    if (meetup) card.append(meetup);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_win_card.ts lom-b/src/ui/royale_win_card.ts
---- lom-a/src/ui/royale_win_card.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_win_card.ts	2026-12-30 11:28:59.588099580 +0000
 +++ lom-b/src/ui/royale_win_card.ts	2026-12-30 10:06:09.053752567 +0000
 @@ -19,19 +19,19 @@
  
@@ -24492,7 +24515,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  // How long the card shows, counted while nothing covers it (the pause
  // menu, the wash of a death, the Graft cards opened again, a phone's
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_win_line.ts lom-b/src/ui/royale_win_line.ts
---- lom-a/src/ui/royale_win_line.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_win_line.ts	2026-12-30 11:28:59.588243937 +0000
 +++ lom-b/src/ui/royale_win_line.ts	2026-12-30 10:05:56.020209365 +0000
 @@ -31,10 +31,10 @@
  // line in the widest face it had (DejaVu Sans).
@@ -24557,7 +24580,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    return parts.join(' · ');
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/royale_win_view.ts lom-b/src/ui/royale_win_view.ts
---- lom-a/src/ui/royale_win_view.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/royale_win_view.ts	2026-12-30 11:28:59.588510656 +0000
 +++ lom-b/src/ui/royale_win_view.ts	2026-12-30 11:01:35.106143405 +0000
 @@ -312,7 +312,7 @@
        walking || meeting || winLineAside({ compact, cardsOpen, burning })
@@ -24569,7 +24592,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      this.line.classList.toggle('with-rivals', rivals > 0);
      this.line.classList.toggle('challenge', !!progress);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/scoreboard_table.ts lom-b/src/ui/scoreboard_table.ts
---- lom-a/src/ui/scoreboard_table.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/scoreboard_table.ts	2026-12-30 11:28:59.588644547 +0000
 +++ lom-b/src/ui/scoreboard_table.ts	2026-12-30 10:07:00.294459671 +0000
 @@ -14,8 +14,8 @@
  import { attachTooltip } from './tooltips';
@@ -24600,7 +24623,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      const cs = span('hud-score-cs', String(r.cs ?? 0));
      row.append(player, champ, kda, cs, buildIcons(r.items));
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/season.ts lom-b/src/ui/season.ts
---- lom-a/src/ui/season.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/season.ts	2026-12-30 11:28:59.588769905 +0000
 +++ lom-b/src/ui/season.ts	2026-12-30 10:05:46.106218047 +0000
 @@ -4,12 +4,12 @@
  export function seasonPanel(request: typeof fetch = fetch): HTMLDetailsElement {
@@ -24657,7 +24680,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    };
    return panel;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/seat_lines.ts lom-b/src/ui/seat_lines.ts
---- lom-a/src/ui/seat_lines.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/seat_lines.ts	2026-12-30 11:28:59.593113667 +0000
 +++ lom-b/src/ui/seat_lines.ts	2026-12-30 10:06:58.893485539 +0000
 @@ -42,11 +42,11 @@
  // Short enough that a Guest's line in the 5v5's feed on a phone stays
@@ -24676,7 +24699,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
  // The line a server message makes, or null when it is none (another
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/select_frame.ts lom-b/src/ui/select_frame.ts
---- lom-a/src/ui/select_frame.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/select_frame.ts	2026-12-30 11:28:59.593533677 +0000
 +++ lom-b/src/ui/select_frame.ts	2026-12-30 11:01:35.108058016 +0000
 @@ -10,6 +10,7 @@
  import { CHAMPION_LIST, type ChampionDef } from '../sim/content/champions';
@@ -24762,7 +24785,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      back.addEventListener('click', () => opts.onBack?.());
      row.append(back);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/settings_panel.ts lom-b/src/ui/settings_panel.ts
---- lom-a/src/ui/settings_panel.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/settings_panel.ts	2026-12-30 11:28:59.593781989 +0000
 +++ lom-b/src/ui/settings_panel.ts	2026-12-30 09:53:24.589519953 +0000
 @@ -56,15 +56,15 @@
    const s = getSettings();
@@ -24882,7 +24905,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    select.value = value === 'auto' ? 'auto' : String(value);
    select.addEventListener('change', () => {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/shop_sections.ts lom-b/src/ui/shop_sections.ts
---- lom-a/src/ui/shop_sections.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/shop_sections.ts	2026-12-30 11:28:59.593942570 +0000
 +++ lom-b/src/ui/shop_sections.ts	2026-12-30 10:07:00.296342550 +0000
 @@ -13,14 +13,14 @@
  
@@ -24904,7 +24927,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      },
    ];
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/skin_art.ts lom-b/src/ui/skin_art.ts
---- lom-a/src/ui/skin_art.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/skin_art.ts	2026-12-30 11:28:59.594629490 +0000
 +++ lom-b/src/ui/skin_art.ts	2026-12-30 10:14:06.835877461 +0000
 @@ -5,8 +5,30 @@
  
@@ -24939,7 +24962,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      .toLowerCase()
      .replace(/[^a-z0-9]+/g, '_')
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/skin_card.ts lom-b/src/ui/skin_card.ts
---- lom-a/src/ui/skin_card.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/skin_card.ts	2026-12-30 11:28:59.594968218 +0000
 +++ lom-b/src/ui/skin_card.ts	2026-12-30 10:06:58.449368046 +0000
 @@ -36,8 +36,8 @@
    const picture = document.createElement('button');
@@ -24965,7 +24988,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
    // The whole card answers a press; the picture is its button for a keyboard.
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/skin_reward.ts lom-b/src/ui/skin_reward.ts
---- lom-a/src/ui/skin_reward.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/skin_reward.ts	2026-12-30 11:28:59.595255048 +0000
 +++ lom-b/src/ui/skin_reward.ts	2026-12-30 10:06:58.463340309 +0000
 @@ -95,18 +95,18 @@
    const root = make('div', 'skin-earned');
@@ -24992,7 +25015,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      later,
    );
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/skin_row.ts lom-b/src/ui/skin_row.ts
---- lom-a/src/ui/skin_row.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/skin_row.ts	2026-12-30 11:28:59.595680485 +0000
 +++ lom-b/src/ui/skin_row.ts	2026-12-30 10:06:58.449544992 +0000
 @@ -55,7 +55,7 @@
        if (locked) {
@@ -25004,7 +25027,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      } else {
        btn.textContent = def.name;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/slot_face.ts lom-b/src/ui/slot_face.ts
---- lom-a/src/ui/slot_face.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/slot_face.ts	2026-12-30 11:28:59.595806284 +0000
 +++ lom-b/src/ui/slot_face.ts	2026-12-30 10:07:00.297504576 +0000
 @@ -8,6 +8,6 @@
    offer: boolean;
@@ -25015,7 +25038,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    return opts.offer && !opts.separateButton ? '+' : '';
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/solo_again.ts lom-b/src/ui/solo_again.ts
---- lom-a/src/ui/solo_again.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/solo_again.ts	2026-12-30 11:28:59.596314185 +0000
 +++ lom-b/src/ui/solo_again.ts	2026-12-30 10:06:58.915219464 +0000
 @@ -44,20 +44,20 @@
      button.style.borderColor = '';
@@ -25084,7 +25107,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      },
      { signal },
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/solo_meetup.ts lom-b/src/ui/solo_meetup.ts
---- lom-a/src/ui/solo_meetup.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/solo_meetup.ts	2026-12-30 11:28:59.596486033 +0000
 +++ lom-b/src/ui/solo_meetup.ts	2026-12-30 10:06:58.916276452 +0000
 @@ -18,14 +18,14 @@
    if (!event) return null;
@@ -25106,7 +25129,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      hour: '2-digit',
      minute: '2-digit',
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/solo_meetup_view.ts lom-b/src/ui/solo_meetup_view.ts
---- lom-a/src/ui/solo_meetup_view.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/solo_meetup_view.ts	2026-12-30 11:28:59.596620935 +0000
 +++ lom-b/src/ui/solo_meetup_view.ts	2026-12-30 11:00:05.037374589 +0000
 @@ -11,10 +11,10 @@
    const detail = el('small', '');
@@ -25137,7 +25160,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      enter.hidden = !slot.active;
    }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/solo_resume.ts lom-b/src/ui/solo_resume.ts
---- lom-a/src/ui/solo_resume.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/solo_resume.ts	2026-12-30 11:28:59.596760414 +0000
 +++ lom-b/src/ui/solo_resume.ts	2026-12-30 10:06:58.916596943 +0000
 @@ -51,9 +51,9 @@
      expires = requestedAt + remainingMs;
@@ -25152,7 +25175,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        if (current !== button || invited) return;
        // The timer may have been suspended while the tab was in the background.
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/solo_room.ts lom-b/src/ui/solo_room.ts
---- lom-a/src/ui/solo_room.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/solo_room.ts	2026-12-30 11:28:59.597044871 +0000
 +++ lom-b/src/ui/solo_room.ts	2026-12-30 10:06:58.962544148 +0000
 @@ -15,7 +15,7 @@
    panel.append(
@@ -25239,7 +25262,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            const field = manual;
            field.addEventListener('click', () => field.select(), { signal });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/target_badge.ts lom-b/src/ui/target_badge.ts
---- lom-a/src/ui/target_badge.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/target_badge.ts	2026-12-30 11:28:59.597954915 +0000
 +++ lom-b/src/ui/target_badge.ts	2026-12-30 10:07:00.297016553 +0000
 @@ -60,9 +60,9 @@
    });
@@ -25271,7 +25294,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    }
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/team_score.ts lom-b/src/ui/team_score.ts
---- lom-a/src/ui/team_score.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/team_score.ts	2026-12-30 11:28:59.598323347 +0000
 +++ lom-b/src/ui/team_score.ts	2026-12-30 10:07:00.294632381 +0000
 @@ -105,14 +105,14 @@
      this.people.setAttribute('role', 'status');
@@ -25291,7 +25314,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      if (text === this.shownClock) return;
      this.shownClock = text;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/thornfray_gather.ts lom-b/src/ui/thornfray_gather.ts
---- lom-a/src/ui/thornfray_gather.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/thornfray_gather.ts	2026-12-30 11:28:59.598610859 +0000
 +++ lom-b/src/ui/thornfray_gather.ts	2026-12-30 11:01:35.107622800 +0000
 @@ -43,14 +43,14 @@
    const fill = el('i', '');
@@ -25320,7 +25343,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        start.hidden = !g.opener;
      },
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/touch_bar.ts lom-b/src/ui/touch_bar.ts
---- lom-a/src/ui/touch_bar.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/touch_bar.ts	2026-12-30 11:28:59.599460412 +0000
 +++ lom-b/src/ui/touch_bar.ts	2026-12-30 10:07:00.294077467 +0000
 @@ -127,10 +127,10 @@
      return btn;
@@ -25338,7 +25361,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      drink.classList.add('drink');
      drink.style.display = 'none';
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/turn_ask.ts lom-b/src/ui/turn_ask.ts
---- lom-a/src/ui/turn_ask.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/turn_ask.ts	2026-12-30 11:28:59.599597788 +0000
 +++ lom-b/src/ui/turn_ask.ts	2026-12-30 10:06:58.563069729 +0000
 @@ -11,8 +11,8 @@
  import { turnWallUp } from '../game/rotated_view';
@@ -25352,7 +25375,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  // Whether the loading card asks: exactly when the wall would stand if the
  // match opened now with no rotated view to fall back on. Nothing has asked
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/unlearned_line.ts lom-b/src/ui/unlearned_line.ts
---- lom-a/src/ui/unlearned_line.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/unlearned_line.ts	2026-12-30 11:28:59.599737858 +0000
 +++ lom-b/src/ui/unlearned_line.ts	2026-12-30 10:07:00.297374611 +0000
 @@ -17,11 +17,11 @@
    points: number,
@@ -25386,7 +25409,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +  return `${name} precisa de uma linha livre: uma borda ou parede está no caminho. Mire por terreno aberto.`;
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/walk_hint.ts lom-b/src/ui/walk_hint.ts
---- lom-a/src/ui/walk_hint.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/walk_hint.ts	2026-12-30 11:28:59.599869435 +0000
 +++ lom-b/src/ui/walk_hint.ts	2026-12-30 10:07:00.297202903 +0000
 @@ -19,10 +19,10 @@
  export const WALK_HINT_HOLD_MS = 4200;
@@ -25403,7 +25426,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  }
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/workshop.ts lom-b/src/ui/workshop.ts
---- lom-a/src/ui/workshop.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/src/ui/workshop.ts	2026-12-30 11:28:59.600018909 +0000
 +++ lom-b/src/ui/workshop.ts	2026-12-30 11:03:45.732012989 +0000
 @@ -170,11 +170,11 @@
  
@@ -25846,7 +25869,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    rail.append(modelPanel, weaponPanel, clipsPanel, viewPanel, artPanel);
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/academy_steps.test.ts lom-b/tests/academy_steps.test.ts
---- lom-a/tests/academy_steps.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/academy_steps.test.ts	2026-12-30 11:28:59.619580536 +0000
 +++ lom-b/tests/academy_steps.test.ts	2026-12-30 10:14:53.466330054 +0000
 @@ -34,17 +34,11 @@
  describe('the Academy steps', () => {
@@ -25939,7 +25962,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
    it('keeps exactly two sigils, the older one giving way', () => {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/adaptation.test.ts lom-b/tests/adaptation.test.ts
---- lom-a/tests/adaptation.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/adaptation.test.ts	2026-12-30 11:28:59.621188437 +0000
 +++ lom-b/tests/adaptation.test.ts	2026-12-30 11:06:16.004451381 +0000
 @@ -154,9 +154,9 @@
        expect(v.ok, kind).toBe(true);
@@ -25966,7 +25989,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  });
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/burst.test.ts lom-b/tests/burst.test.ts
---- lom-a/tests/burst.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/burst.test.ts	2026-12-30 11:28:59.627535482 +0000
 +++ lom-b/tests/burst.test.ts	2026-12-30 11:08:14.653033245 +0000
 @@ -156,8 +156,8 @@
      const v = validateForged(def);
@@ -26003,7 +26026,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/chip_text.test.ts lom-b/tests/chip_text.test.ts
---- lom-a/tests/chip_text.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/chip_text.test.ts	2026-12-30 11:28:59.641494720 +0000
 +++ lom-b/tests/chip_text.test.ts	2026-12-30 11:08:14.660033245 +0000
 @@ -28,17 +28,17 @@
    it('say what the playtest could not read', () => {
@@ -26121,7 +26144,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      expect(stackAlike([slow(0.2, 5), slow(0.4, 1)])[0]).toEqual({ status: slow(0.4, 1), count: 2 });
    });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/coach_bar.test.ts lom-b/tests/coach_bar.test.ts
---- lom-a/tests/coach_bar.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/coach_bar.test.ts	2026-12-30 11:28:59.642399186 +0000
 +++ lom-b/tests/coach_bar.test.ts	2026-12-30 10:11:35.689527905 +0000
 @@ -17,27 +17,27 @@
  describe('the coach bar state line', () => {
@@ -26174,7 +26197,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      }
    });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/commons_rows.test.ts lom-b/tests/commons_rows.test.ts
---- lom-a/tests/commons_rows.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/commons_rows.test.ts	2026-12-30 11:28:59.643194468 +0000
 +++ lom-b/tests/commons_rows.test.ts	2026-12-30 10:15:07.849846311 +0000
 @@ -30,19 +30,19 @@
  describe('the rows of the Commons', () => {
@@ -26298,7 +26321,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
    it('reads often while people talk or the reader writes, seldom out of sight', () => {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/community.test.ts lom-b/tests/community.test.ts
---- lom-a/tests/community.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/community.test.ts	2026-12-30 11:28:59.643357132 +0000
 +++ lom-b/tests/community.test.ts	2026-12-30 11:07:41.707682876 +0000
 @@ -127,11 +127,11 @@
      expect(call(-3).view.rival).toMatchObject({ wins: 1, losses: 0 });
@@ -26366,7 +26389,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
    it('reserves a lobby for two guests without displacing their current sockets', () => {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/describe_items.test.ts lom-b/tests/describe_items.test.ts
---- lom-a/tests/describe_items.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/describe_items.test.ts	2026-12-30 11:28:59.646827354 +0000
 +++ lom-b/tests/describe_items.test.ts	2026-12-30 10:13:30.290905373 +0000
 @@ -17,8 +17,8 @@
  
@@ -26440,7 +26463,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +  });
 +});
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/envelopes.test.ts lom-b/tests/envelopes.test.ts
---- lom-a/tests/envelopes.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/envelopes.test.ts	2026-12-30 11:28:59.659600253 +0000
 +++ lom-b/tests/envelopes.test.ts	2026-12-30 11:08:14.664033245 +0000
 @@ -48,10 +48,13 @@
      // body fit with points to spare.
@@ -26468,7 +26491,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/first_steps.test.ts lom-b/tests/first_steps.test.ts
---- lom-a/tests/first_steps.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/first_steps.test.ts	2026-12-30 11:28:59.661252731 +0000
 +++ lom-b/tests/first_steps.test.ts	2026-12-30 10:13:30.291297723 +0000
 @@ -183,8 +183,8 @@
      };
@@ -26512,7 +26535,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  });
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/forge.test.ts lom-b/tests/forge.test.ts
---- lom-a/tests/forge.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/forge.test.ts	2026-12-30 11:28:59.662671237 +0000
 +++ lom-b/tests/forge.test.ts	2026-12-30 11:07:33.935584601 +0000
 @@ -295,7 +295,7 @@
    it('rejects unknown cast and effect kinds', () => {
@@ -26611,7 +26634,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      expect(typeof resolved.passive.onTick).toBe('function');
      expect(resolved.abilities.Q).toBe(CHAMPIONS.torv!.abilities.Q);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/forge_progress.test.ts lom-b/tests/forge_progress.test.ts
---- lom-a/tests/forge_progress.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/forge_progress.test.ts	2026-12-30 11:28:59.663449364 +0000
 +++ lom-b/tests/forge_progress.test.ts	2026-12-30 11:06:42.404460502 +0000
 @@ -34,7 +34,7 @@
      // and never counted as missing.
@@ -26641,7 +26664,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/fray_end.test.ts lom-b/tests/fray_end.test.ts
---- lom-a/tests/fray_end.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/fray_end.test.ts	2026-12-30 11:28:59.669235368 +0000
 +++ lom-b/tests/fray_end.test.ts	2026-12-30 10:14:53.466669504 +0000
 @@ -30,16 +30,16 @@
  describe('the end screen', () => {
@@ -26695,7 +26718,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      expect(thornfrayNext('other')).toBe('choice');
      expect(thornfrayNext('menu')).toBe('home');
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/guest_route.test.ts lom-b/tests/guest_route.test.ts
---- lom-a/tests/guest_route.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/guest_route.test.ts	2026-12-30 11:28:59.676125277 +0000
 +++ lom-b/tests/guest_route.test.ts	2026-12-30 11:07:51.725288441 +0000
 @@ -119,7 +119,7 @@
      const main = readFileSync(path.join(ROOT, 'src/main.ts'), 'utf8');
@@ -26731,7 +26754,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/home_tiles.test.ts lom-b/tests/home_tiles.test.ts
---- lom-a/tests/home_tiles.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/home_tiles.test.ts	2026-12-30 11:28:59.682569118 +0000
 +++ lom-b/tests/home_tiles.test.ts	2026-12-30 09:53:24.594746186 +0000
 @@ -8,11 +8,11 @@
    it('stand in order, Ranked the one hero', () => {
@@ -26759,7 +26782,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
    it('wears one painting and one accent each, none shared', () => {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/item_passives.test.ts lom-b/tests/item_passives.test.ts
---- lom-a/tests/item_passives.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/item_passives.test.ts	2026-12-30 11:28:59.683696738 +0000
 +++ lom-b/tests/item_passives.test.ts	2026-12-30 10:11:26.539987036 +0000
 @@ -67,7 +67,7 @@
      const b = sim.addChampion(1, { x: 80, z: 75 }, 'vesk');
@@ -26780,7 +26803,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
    it('Gale (skyshear) grants move speed on champion hits', () => {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/landing_contribute.test.ts lom-b/tests/landing_contribute.test.ts
---- lom-a/tests/landing_contribute.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/landing_contribute.test.ts	2026-12-30 11:28:59.685642285 +0000
 +++ lom-b/tests/landing_contribute.test.ts	2026-12-30 11:07:56.518013403 +0000
 @@ -54,12 +54,12 @@
      expect(CONTRIBUTE_TITLE.length).toBeGreaterThan(0);
@@ -26799,7 +26822,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      expect(DONATE_LINE.length).toBeLessThan(60);
    });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/landing_invite.test.ts lom-b/tests/landing_invite.test.ts
---- lom-a/tests/landing_invite.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/landing_invite.test.ts	2026-12-30 11:28:59.685916346 +0000
 +++ lom-b/tests/landing_invite.test.ts	2026-12-30 11:07:02.394504470 +0000
 @@ -61,40 +61,40 @@
        expect(inviteState(none)).toBe('waiting');
@@ -26947,7 +26970,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  });
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/landing_modes.test.ts lom-b/tests/landing_modes.test.ts
---- lom-a/tests/landing_modes.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/landing_modes.test.ts	2026-12-30 11:28:59.686107983 +0000
 +++ lom-b/tests/landing_modes.test.ts	2026-12-30 11:08:05.761435200 +0000
 @@ -109,15 +109,15 @@
  
@@ -27175,7 +27198,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      expect(accountCardWords({ ...fresh, rank: 31, points: 85 })).toEqual(keep);
      expect(accountCardWords({ ...fresh, name: 'Thornwick', named: true })).toEqual(keep);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/lane_guide.test.ts lom-b/tests/lane_guide.test.ts
---- lom-a/tests/lane_guide.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/lane_guide.test.ts	2026-12-30 11:28:59.686614072 +0000
 +++ lom-b/tests/lane_guide.test.ts	2026-12-30 10:13:24.957454792 +0000
 @@ -58,33 +58,33 @@
    it('says every lane in full, and the forest as the forest', () => {
@@ -27259,7 +27282,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/lane_select.test.ts lom-b/tests/lane_select.test.ts
---- lom-a/tests/lane_select.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/lane_select.test.ts	2026-12-30 11:28:59.686805509 +0000
 +++ lom-b/tests/lane_select.test.ts	2026-12-30 10:13:37.645524285 +0000
 @@ -24,8 +24,18 @@
  
@@ -27316,7 +27339,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
    it('names the teammates who claim no lane yet, never the other team', () => {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/lobby_view.test.ts lom-b/tests/lobby_view.test.ts
---- lom-a/tests/lobby_view.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/lobby_view.test.ts	2026-12-30 11:28:59.687906039 +0000
 +++ lom-b/tests/lobby_view.test.ts	2026-12-30 10:13:24.959040905 +0000
 @@ -51,9 +51,9 @@
      );
@@ -27461,7 +27484,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      expect(lobbyVerdict(LOBBY_EXPIRED_ERROR)).toBe(true);
      expect(lobbyVerdict(LOBBY_GONE_ERROR)).toBe(false);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/mastery.test.ts lom-b/tests/mastery.test.ts
---- lom-a/tests/mastery.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/mastery.test.ts	2026-12-30 11:28:59.689132668 +0000
 +++ lom-b/tests/mastery.test.ts	2026-12-30 11:06:42.404721972 +0000
 @@ -16,11 +16,11 @@
    });
@@ -27490,7 +27513,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/matchmaker.test.ts lom-b/tests/matchmaker.test.ts
---- lom-a/tests/matchmaker.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/matchmaker.test.ts	2026-12-30 11:28:59.695067095 +0000
 +++ lom-b/tests/matchmaker.test.ts	2026-12-30 11:08:14.676033245 +0000
 @@ -240,7 +240,7 @@
      // A notice, never an error: the lobby screen stays up.
@@ -27584,7 +27607,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      expect(join(22, 102, 'friend', code)).toBe('refused');
      expect(mm.remembers(code, 102)).toBe(false);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/news.test.ts lom-b/tests/news.test.ts
---- lom-a/tests/news.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/news.test.ts	2026-12-30 11:28:59.706016119 +0000
 +++ lom-b/tests/news.test.ts	2026-12-30 10:13:30.345927472 +0000
 @@ -185,15 +185,15 @@
  
@@ -27609,7 +27632,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  });
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/objective_line.test.ts lom-b/tests/objective_line.test.ts
---- lom-a/tests/objective_line.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/objective_line.test.ts	2026-12-30 11:28:59.708062447 +0000
 +++ lom-b/tests/objective_line.test.ts	2026-12-30 10:13:24.958090517 +0000
 @@ -43,9 +43,9 @@
  describe('the objective line', () => {
@@ -27667,7 +27690,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/opening_shop.test.ts lom-b/tests/opening_shop.test.ts
---- lom-a/tests/opening_shop.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/opening_shop.test.ts	2026-12-30 11:28:59.713668271 +0000
 +++ lom-b/tests/opening_shop.test.ts	2026-12-30 10:13:16.351867542 +0000
 @@ -63,7 +63,7 @@
    });
@@ -27712,7 +27735,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/pause_layout.test.ts lom-b/tests/pause_layout.test.ts
---- lom-a/tests/pause_layout.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/pause_layout.test.ts	2026-12-30 11:28:59.722307023 +0000
 +++ lom-b/tests/pause_layout.test.ts	2026-12-30 10:13:30.346458009 +0000
 @@ -268,10 +268,10 @@
      const hud = readFileSync(path.join(ROOT, 'src/ui/hud.ts'), 'utf8');
@@ -27730,7 +27753,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/picture_watch.test.ts lom-b/tests/picture_watch.test.ts
---- lom-a/tests/picture_watch.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/picture_watch.test.ts	2026-12-30 11:28:59.723281243 +0000
 +++ lom-b/tests/picture_watch.test.ts	2026-12-30 11:06:50.645238566 +0000
 @@ -61,7 +61,7 @@
      const event = s.lose();
@@ -27742,7 +27765,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
    it('offers a reload once it has been waited for long enough', () => {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/points_text.test.ts lom-b/tests/points_text.test.ts
---- lom-a/tests/points_text.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/points_text.test.ts	2026-12-30 11:28:59.726626358 +0000
 +++ lom-b/tests/points_text.test.ts	2026-12-30 10:15:07.849518388 +0000
 @@ -19,24 +19,24 @@
    it('says the number, and the reason when it is more than a last hit', () => {
@@ -27823,7 +27846,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/progress.test.ts lom-b/tests/progress.test.ts
---- lom-a/tests/progress.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/progress.test.ts	2026-12-30 11:28:59.733684570 +0000
 +++ lom-b/tests/progress.test.ts	2026-12-30 11:08:51.540424048 +0000
 @@ -13,9 +13,9 @@
      const me = { team: 0, kills: 2, assists: 5, deaths: 1 } as ScoreRow;
@@ -27872,7 +27895,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    it('rolls earned frames and records into the signup claim without exposing credentials', () => {
      const store = new GuestStore();
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/queue_text.test.ts lom-b/tests/queue_text.test.ts
---- lom-a/tests/queue_text.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/queue_text.test.ts	2026-12-30 11:28:59.739853478 +0000
 +++ lom-b/tests/queue_text.test.ts	2026-12-30 10:13:16.350979147 +0000
 @@ -5,28 +5,28 @@
    it('counts down to the bot fill and keeps Start for skipping it', () => {
@@ -27912,7 +27935,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/replay_notice.test.ts lom-b/tests/replay_notice.test.ts
---- lom-a/tests/replay_notice.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/replay_notice.test.ts	2026-12-30 11:28:59.741817813 +0000
 +++ lom-b/tests/replay_notice.test.ts	2026-12-30 10:13:16.353273514 +0000
 @@ -22,31 +22,31 @@
    });
@@ -27955,7 +27978,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/royale_goal_lines.test.ts lom-b/tests/royale_goal_lines.test.ts
---- lom-a/tests/royale_goal_lines.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/royale_goal_lines.test.ts	2026-12-30 11:28:59.748906841 +0000
 +++ lom-b/tests/royale_goal_lines.test.ts	2026-12-30 10:15:19.977536896 +0000
 @@ -32,19 +32,19 @@
        next: 2,
@@ -28123,7 +28146,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/royale_result.test.ts lom-b/tests/royale_result.test.ts
---- lom-a/tests/royale_result.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/royale_result.test.ts	2026-12-30 11:28:59.758558370 +0000
 +++ lom-b/tests/royale_result.test.ts	2026-12-30 10:14:53.467281914 +0000
 @@ -36,9 +36,9 @@
  
@@ -28375,7 +28398,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/royale_steps.test.ts lom-b/tests/royale_steps.test.ts
---- lom-a/tests/royale_steps.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/royale_steps.test.ts	2026-12-30 11:28:59.759654423 +0000
 +++ lom-b/tests/royale_steps.test.ts	2026-12-30 10:13:24.959756300 +0000
 @@ -141,7 +141,7 @@
      s = stepRoyaleSteps(s, at(CACHE_AFTER_S + 1, { overtaken: true }));
@@ -28455,7 +28478,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      s = stepRoyaleSteps(s, at(3, { hpFrac: RECOVERED + 0.05 }));
      expect(s.current).toBeNull();
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/royale_text.test.ts lom-b/tests/royale_text.test.ts
---- lom-a/tests/royale_text.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/royale_text.test.ts	2026-12-30 11:28:59.759839110 +0000
 +++ lom-b/tests/royale_text.test.ts	2026-12-30 10:14:04.492523488 +0000
 @@ -94,13 +94,13 @@
  
@@ -28855,7 +28878,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/royale_win_line.test.ts lom-b/tests/royale_win_line.test.ts
---- lom-a/tests/royale_win_line.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/royale_win_line.test.ts	2026-12-30 11:28:59.765409832 +0000
 +++ lom-b/tests/royale_win_line.test.ts	2026-12-30 10:13:24.958405350 +0000
 @@ -33,42 +33,42 @@
        const { rank, gap } = windowStanding(scores, new Map([[1, 30]]), [1, 2, 3, 4], 4);
@@ -28915,7 +28938,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
    it('says nothing during the drop or once the match is over', () => {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/scoreboard.test.ts lom-b/tests/scoreboard.test.ts
---- lom-a/tests/scoreboard.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/scoreboard.test.ts	2026-12-30 11:28:59.770239042 +0000
 +++ lom-b/tests/scoreboard.test.ts	2026-12-30 11:06:50.645587921 +0000
 @@ -46,7 +46,7 @@
      const mine = score.rows.find((r) => r.player === 'killian');
@@ -28927,7 +28950,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
      const client = new ClientWorld(() => undefined, starOrchard().map);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/select_frame.test.ts lom-b/tests/select_frame.test.ts
---- lom-a/tests/select_frame.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/select_frame.test.ts	2026-12-30 11:28:59.771171009 +0000
 +++ lom-b/tests/select_frame.test.ts	2026-12-30 10:13:30.347255227 +0000
 @@ -90,13 +90,13 @@
        .all()
@@ -28946,7 +28969,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/shop_sections.test.ts lom-b/tests/shop_sections.test.ts
---- lom-a/tests/shop_sections.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/shop_sections.test.ts	2026-12-30 11:28:59.776178176 +0000
 +++ lom-b/tests/shop_sections.test.ts	2026-12-30 10:13:30.347943171 +0000
 @@ -5,8 +5,8 @@
  describe('the shop sections', () => {
@@ -28960,7 +28983,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/skins.test.ts lom-b/tests/skins.test.ts
---- lom-a/tests/skins.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/skins.test.ts	2026-12-30 11:28:59.778523802 +0000
 +++ lom-b/tests/skins.test.ts	2026-12-30 10:13:30.348520588 +0000
 @@ -25,8 +25,8 @@
    it('every champion wears the Gloamglass line as its fourth skin', () => {
@@ -28974,7 +28997,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/solo_crests.test.ts lom-b/tests/solo_crests.test.ts
---- lom-a/tests/solo_crests.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/solo_crests.test.ts	2026-12-30 11:28:59.783993843 +0000
 +++ lom-b/tests/solo_crests.test.ts	2026-12-30 11:06:50.645817021 +0000
 @@ -113,15 +113,15 @@
      const chase = new ScoreChase(2);
@@ -28997,7 +29020,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  });
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/solo_crests_ui.test.ts lom-b/tests/solo_crests_ui.test.ts
---- lom-a/tests/solo_crests_ui.test.ts	2026-12-30 09:47:55.000000000 +0000
+--- lom-a/tests/solo_crests_ui.test.ts	2026-12-30 11:28:59.784081524 +0000
 +++ lom-b/tests/solo_crests_ui.test.ts	2026-12-30 11:08:51.540062550 +0000
 @@ -85,14 +85,14 @@
      for (const id of ['dain', 'korrath']) {
