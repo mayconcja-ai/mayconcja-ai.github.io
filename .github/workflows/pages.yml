@@ -20,24 +20,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # O repositorio original saiu do ar (404 em 30/12/2026), entao o
-      # site publicado vira a base: baixa os arquivos atuais pelo
-      # manifesto e aplica por cima o JS/CSS/index novos (dist-update).
-      # O patch completo continua no repo como registro do codigo.
-      - name: Baixar o site atual e aplicar a atualizacao
+      # O repositorio original saiu do ar (404 em 30/12/2026) e o site
+      # publicado nao pode ser a base (se cair, nao se recupera sozinho).
+      # O site completo e enxuto fica no proprio repo, em site-pack/
+      # (tar.gz em base64, partido em pedacos). Atualizacoes pequenas de
+      # JS/CSS/index continuam podendo ir em dist-update/update.tgz.b64,
+      # aplicadas por cima do pacote.
+      - name: Remontar o site a partir do pacote
         run: |
           mkdir -p site
-          cd site
-          cat ../dist-update/manifest.txt | xargs -P 16 -I{} sh -c '
-            mkdir -p "$(dirname "{}")"
-            curl -sfL --retry 3 -o "{}" "https://mayconcja-ai.github.io/{}"
-          '
-          curl -sfL -o LICENSE https://mayconcja-ai.github.io/LICENSE || cp ../LICENSE LICENSE
-          curl -sfL -o CREDITS.md https://mayconcja-ai.github.io/CREDITS.md || true
-          base64 -d ../dist-update/update.tgz.b64 | tar -xzf -
-          touch .nojekyll
-          ls assets/*.js | head
-          du -sh .
+          cat site-pack/part-*.b64 | base64 -d > /tmp/site.tgz
+          echo "48cbdefee914656f2524f866af3491895643ec08df0fad66a08f859ced659e43  /tmp/site.tgz" | sha256sum -c -
+          tar -xzf /tmp/site.tgz -C site
+          if [ -f dist-update/update.tgz.b64 ]; then
+            base64 -d dist-update/update.tgz.b64 | tar -xzf - -C site
+          fi
+          touch site/.nojekyll
+          ls site/assets/index-*.js
+          ls site/logo.webp site/social-card.jpg
+          du -sh site
 
       - uses: actions/configure-pages@v5
         with:
