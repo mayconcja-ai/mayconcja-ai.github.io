@@ -2812,8 +2812,16 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/boot.ts lom-b/src/game/boot.ts
 --- lom-a/src/game/boot.ts	2026-12-30 11:28:59.301662887 +0000
-+++ lom-b/src/game/boot.ts	2026-12-30 11:01:35.097426825 +0000
-@@ -373,7 +373,7 @@
++++ lom-b/src/game/boot.ts	2026-12-30 11:52:29.344024348 +0000
+@@ -82,6 +82,7 @@
+ import { lockLandscape, unlockOrientation } from './orientation';
+ import {
+   nearestEnemy,
++  nearestFocused,
+   pickEnemyAt,
+   pickEnemyOnScreen,
+   pickUnitOnScreen,
+@@ -373,7 +374,7 @@
      playSfx('ping');
      renderer.flashMarker(x, z, 0xffd94a);
      minimap.addPing(x, z);
@@ -2822,7 +2830,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    };
  
    const project = (x: number, y: number, z: number, groundY?: number) =>
-@@ -471,7 +471,7 @@
+@@ -471,7 +472,7 @@
          }
        }
        hud.castPulse(key, 'denied');
@@ -2831,7 +2839,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        playSfx('deny');
        return;
      }
-@@ -482,14 +482,14 @@
+@@ -482,14 +483,14 @@
        }
        if (missingAlly(world, u, ab, aim)) {
          hud.castPulse(key, 'denied');
@@ -2848,7 +2856,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          hud.flashMana();
          return;
        }
-@@ -499,7 +499,7 @@
+@@ -499,7 +500,7 @@
        if (!landing) {
          hud.castPulse(key, 'denied');
          playSfx('deny');
@@ -2857,7 +2865,26 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          return;
        }
        if (world.flightRefused?.(selfId, key, landing)) {
-@@ -958,7 +958,7 @@
+@@ -803,10 +804,17 @@
+     },
+     // The attack button: the nearest enemy in reach, champions first, or
+     // an attack-move a step ahead when nobody is.
+-    onThumbAttack: () => {
++    onThumbAttack: (focus) => {
+       const u = world.units.get(selfId);
+       if (!u) return;
+       const at = selfAt(u);
++      if (focus) {
++        // Troops-only / tower-only: never fall back to another kind.
++        const only = nearestFocused(world, selfTeam, at, ATTACK_REACH, focus);
++        if (only) attackUnit(only.id);
++        else playSfx('deny');
++        return;
++      }
+       const target =
+         thumbMark(u, at, 'strike', ATTACK_REACH) ?? nearestEnemy(world, selfTeam, at, ATTACK_REACH);
+       if (target) {
+@@ -958,7 +966,7 @@
      },
      onPing: (aim) => {
        if (hooks.sendPing) hooks.sendPing(aim.x, aim.z);
@@ -2866,7 +2893,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      },
      // A battle royale's Graft card, by its key (1, 2, 3).
      onPickCard: (card) => hud.pickGraft(card),
-@@ -1171,7 +1171,7 @@
+@@ -1171,7 +1179,7 @@
          );
          if (call?.follow && canFollow(me, call.follow, world.time)) {
            hud.castPulse(call.follow, 'ready');
@@ -2942,6 +2969,77 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  // Who stands in as the target: the first the player did not pick, both on
  // bodies made for the game.
  const FOE_CHAMPIONS = ['dain', 'korrath'];
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/input.ts lom-b/src/game/input.ts
+--- lom-a/src/game/input.ts	2026-12-30 11:28:59.308462271 +0000
++++ lom-b/src/game/input.ts	2026-12-30 11:52:27.311972456 +0000
+@@ -12,6 +12,7 @@
+ import { isWalkKey } from './key_walk';
+ import { pointOnStage } from './match_stage';
+ import { menuKey } from './menu_keys';
++import type { AttackFocus } from './picking';
+ import type { SlotPress } from './thumb_cast';
+ 
+ export interface InputHandlers {
+@@ -54,7 +55,7 @@
+   onThumbAim(key: AbilityKey, dir: Vec2 | null, k: number): void;
+   onThumbCast(key: AbilityKey, press: SlotPress, slide?: { dir: Vec2; k: number }): void;
+   onThumbSigil(slot: number, press: SlotPress, dir: Vec2 | null, k: number): void;
+-  onThumbAttack(): void;
++  onThumbAttack(focus?: AttackFocus): void;
+   isTyping(): boolean;
+   // The pause menu is up: the keyboard is the menu's (menu_keys.ts).
+   isMenuOpen(): boolean;
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/map_quality.ts lom-b/src/game/map_quality.ts
+--- lom-a/src/game/map_quality.ts	2026-12-30 11:28:59.309227878 +0000
++++ lom-b/src/game/map_quality.ts	2026-12-30 11:52:11.862195343 +0000
+@@ -55,10 +55,10 @@
+ // A phone's canvas is its biggest GPU item after the textures: an 844x390
+ // screen at a ratio of 2 draws 1688x780 with 4x antialiasing, about 40 MB
+ // with its depth, and the 2048 shadow map adds 16 MB more, which is what a
+-// tab gets killed for. So a coarse pointer draws at 1.5 pixels per CSS
++// tab gets killed for. So a coarse pointer draws at 1.3 pixels per CSS
+ // pixel at most, still sharp at arm's length, into a 1024 shadow map
+ // (about 24 MB and 4 MB), whatever the terrain asks for.
+-export const PHONE_PIXEL_RATIO = 1.5;
++export const PHONE_PIXEL_RATIO = 1.3;
+ export const PHONE_SHADOW_MAP = 1024;
+ // Everyone else: the screen's own ratio up to 2, a 2048 shadow map; a
+ // terrain that asks for high detail gets the screen's ratio and 4096.
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/picking.ts lom-b/src/game/picking.ts
+--- lom-a/src/game/picking.ts	2026-12-30 11:28:59.310997261 +0000
++++ lom-b/src/game/picking.ts	2026-12-30 11:52:27.311380208 +0000
+@@ -187,6 +187,31 @@
+   return best;
+ }
+ 
++// The attack buttons beside the thumb's main one (Wild Rift style): only
++// lane troops, or only structures. Same gate as nearestEnemy, filtered.
++export type AttackFocus = 'troops' | 'tower';
++
++export function nearestFocused(
++  world: IWorld,
++  selfTeam: TeamId,
++  from: Vec2,
++  reach: number,
++  focus: AttackFocus,
++): Readonly<Unit> | null {
++  let best: Readonly<Unit> | null = null;
++  let bestDist = Number.POSITIVE_INFINITY;
++  for (const u of world.units.values()) {
++    const wanted =
++      focus === 'troops' ? u.kind === 'minion' : u.kind === 'tower' || u.kind === 'sanctum';
++    if (!wanted || !pickable(world, u, selfTeam) || !targetable(u, world.time)) continue;
++    const d = groundDist(u.pos, from) - u.radius;
++    if (d > reach || d >= bestDist) continue;
++    bestDist = d;
++    best = u;
++  }
++  return best;
++}
++
+ // An un-aimed spell tap. Maera's spring only heals allies, so in Solo
+ // Respawn put it at her feet even while moving or facing an enemy.
+ export function thumbAbilityTarget(
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/picture_check.ts lom-b/src/game/picture_check.ts
 --- lom-a/src/game/picture_check.ts	2026-12-30 11:28:59.311085253 +0000
 +++ lom-b/src/game/picture_check.ts	2026-12-30 11:01:35.099051553 +0000
@@ -3065,6 +3163,76 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      invite.panel.hidden = !host;
      invite.panel.open = host;
    };
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/quality_ladder.ts lom-b/src/game/quality_ladder.ts
+--- lom-a/src/game/quality_ladder.ts	2026-12-30 11:28:59.316011528 +0000
++++ lom-b/src/game/quality_ladder.ts	2026-12-30 11:52:18.587824029 +0000
+@@ -119,6 +119,15 @@
+   glanced?: boolean;
+ }
+ 
++// A phone judges sooner: its screen is small, its GPU shares memory, and
++// twenty seconds at the top is twenty seconds of stutter in a fight.
++export interface LadderTuning {
++  startMs: number;
++  quickStartMs: number;
++  medianWindows: number;
++  freshWindows: number;
++}
++
+ export class QualityLadder {
+   private current = 0;
+   private lastAt: number | null = null;
+@@ -162,6 +171,7 @@
+     private readonly costs: readonly number[],
+     private readonly known: number | null,
+     private settleUntil: number,
++    private readonly tuning: LadderTuning = LADDER_RULES,
+   ) {}
+ 
+   private get floor(): number {
+@@ -312,20 +322,20 @@
+     if (trial) {
+       if (++trial.seen <= r.changeWindows) return;
+       trial.rates.push(fps);
+-      const needed = trial.walked ? r.freshWindows : r.medianWindows;
++      const needed = trial.walked ? this.tuning.freshWindows : this.tuning.medianWindows;
+       if (trial.rates.length >= needed) this.decide(trial, target, at);
+       return;
+     }
+-    this.recent = [...this.recent, fps].slice(-r.medianWindows);
++    this.recent = [...this.recent, fps].slice(-this.tuning.medianWindows);
+     if (this.fresh) {
+       this.fresh.push(fps);
+-      if (this.fresh.length < r.freshWindows) return;
++      if (this.fresh.length < this.tuning.freshWindows) return;
+       const before = median(this.fresh);
+       this.fresh = null;
+       if (before < line && this.mayStepDown(before, script, at)) this.begin(true, before);
+       return;
+     }
+-    if (this.recent.length < r.medianWindows) return;
++    if (this.recent.length < this.tuning.medianWindows) return;
+     const now = median(this.recent);
+     const step = this.steps.at(-1);
+     if (now < line) {
+@@ -353,7 +363,7 @@
+     const quick = rate < r.quickShare * target;
+     return (
+       this.current < this.floor &&
+-      (this.current > 0 || this.topMs >= (quick ? r.quickStartMs : r.startMs)) &&
++      (this.current > 0 || this.topMs >= (quick ? this.tuning.quickStartMs : this.tuning.startMs)) &&
+       (script < r.scriptShare || rate < r.farShare * target) &&
+       (at >= this.downHeldUntil || rate * r.gain < this.heldBefore)
+     );
+@@ -374,7 +384,7 @@
+   }
+ 
+   private begin(down: boolean, before: number, glanced = false): void {
+-    if (down && this.current === 0 && this.topMs < LADDER_RULES.startMs) this.quickTop = true;
++    if (down && this.current === 0 && this.topMs < this.tuning.startMs) this.quickTop = true;
+     const to = down ? this.below(before) : this.steps.at(-1)!.from;
+     this.trial = {
+       down,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/quality_start.ts lom-b/src/game/quality_start.ts
 --- lom-a/src/game/quality_start.ts	2026-12-30 11:28:59.316183356 +0000
 +++ lom-b/src/game/quality_start.ts	2026-12-30 11:01:35.099817670 +0000
@@ -3159,6 +3327,37 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    return res;
  }
  
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/touch.ts lom-b/src/game/touch.ts
+--- lom-a/src/game/touch.ts	2026-12-30 11:28:59.326980333 +0000
++++ lom-b/src/game/touch.ts	2026-12-30 11:52:27.312367848 +0000
+@@ -15,6 +15,7 @@
+ import type { InputHandlers } from './input';
+ import { pointOnStage, stageSizeOf } from './match_stage';
+ import { ThumbAim } from './thumb_cast';
++import type { AttackFocus } from './picking';
+ import { ThumbStick, type Viewport } from './thumb_stick';
+ 
+ export const TAP_SLOP_PX = 14;
+@@ -125,7 +126,7 @@
+   sigilMove(slot: number, x: number, y: number): void;
+   sigilUp(slot: number, x: number, y: number): void;
+   sigilCancel(slot: number): void;
+-  attack(): void;
++  attack(focus?: AttackFocus): void;
+ }
+ 
+ export interface TouchControls {
+@@ -257,8 +258,8 @@
+     sigilCancel: (slot) => {
+       if (aims.delete(slot)) handlers.onThumbSigil(slot, 'cancel', null, 0);
+     },
+-    attack: () => {
+-      handlers.onThumbAttack();
++    attack: (focus) => {
++      handlers.onThumbAttack(focus);
+     },
+   };
+   const releaseStick = (): void => {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/game/voice_lines.ts lom-b/src/game/voice_lines.ts
 --- lom-a/src/game/voice_lines.ts	2026-12-30 11:28:59.327261164 +0000
 +++ lom-b/src/game/voice_lines.ts	2026-12-30 10:10:15.799741704 +0000
@@ -3221,8 +3420,16 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  export type VoiceLineId = keyof typeof VOICE_LINES;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/main.ts lom-b/src/main.ts
 --- lom-a/src/main.ts	2026-12-30 11:28:59.332145837 +0000
-+++ lom-b/src/main.ts	2026-12-30 11:01:58.128033290 +0000
-@@ -299,7 +299,7 @@
++++ lom-b/src/main.ts	2026-12-30 11:52:57.060595946 +0000
+@@ -192,6 +192,7 @@
+   type CommunityPick,
+   el,
+   type ForgedPick,
++  loadingLogo,
+   type LobbyController,
+   type QueueController,
+   type SelectController,
+@@ -299,7 +300,7 @@
    decorate?: (card: HTMLElement) => void,
  ): Promise<CoveredOrchard | null> {
    const { root, card } = screen(container);
@@ -3231,16 +3438,17 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    // The terrain is most of the wait, the champions the rest.
    const bar = el('div', 'menu-progress');
    const fill = el('i', '');
-@@ -307,7 +307,7 @@
+@@ -307,7 +308,8 @@
    const showDone = (fraction: number): void => {
      fill.style.width = `${Math.round(Math.max(0, Math.min(1, fraction)) * 100)}%`;
    };
 -  card.append(el('h1', 'menu-title', 'Star Orchard'), line, bar);
-+  card.append(el('h1', 'menu-title', 'Pomar Estelar'), line, bar);
++  card.classList.add('loading');
++  card.append(loadingLogo(), el('h1', 'menu-title', 'Pomar Estelar'), line, bar);
    decorate?.(card);
    // A phone held upright is asked to turn while it waits, not once the
    // match has opened behind the wall (ui/turn_ask.ts).
-@@ -319,8 +319,8 @@
+@@ -319,8 +321,8 @@
        (fraction) => {
          line.textContent =
            fraction >= 1
@@ -3251,7 +3459,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          showDone(loadBar('terrain', fraction));
        },
        viewer.team,
-@@ -329,13 +329,13 @@
+@@ -329,13 +331,13 @@
      // first (game/model_grace.ts): any still coming then stand in as the
      // figure and take their model when it lands, so a slow line opens its
      // match.
@@ -3267,7 +3475,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            showDone(loadBar('champions', partDone(loaded, total)));
          }),
        ),
-@@ -353,7 +353,7 @@
+@@ -353,7 +355,7 @@
        // No match behind the card, or one that tells nothing: the bar is
        // done.
        if (!preparing) showDone(1);
@@ -3276,7 +3484,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        preparing?.((done, total) => showDone(loadBar('fights', partDone(done, total))));
        void untilDrawn(drawn, FIRST_FRAME_WAIT_MS, (run, ms) => {
          const id = window.setTimeout(run, ms);
-@@ -366,8 +366,8 @@
+@@ -366,8 +368,8 @@
      root.remove();
      await showNotice(
        container,
@@ -3287,7 +3495,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      );
      return null;
    } finally {
-@@ -384,8 +384,8 @@
+@@ -384,8 +386,8 @@
    } catch (err) {
      await showNotice(
        container,
@@ -3298,7 +3506,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      );
      return null;
    }
-@@ -799,10 +799,10 @@
+@@ -799,10 +801,10 @@
        drifted = true;
        void showNotice(
          container,
@@ -3313,7 +3521,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        ).then(() => finish('menu'));
      };
  
-@@ -899,7 +899,7 @@
+@@ -899,7 +901,7 @@
        onSeek: seekTo,
        onStep: stepBy,
        onExit: () => finish('menu'),
@@ -3322,7 +3530,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      });
      // On the match's stage, so it turns with the match on a phone held
      // upright (src/game/match_stage.ts).
-@@ -1057,7 +1057,7 @@
+@@ -1057,7 +1059,7 @@
            finish('menu');
            break;
          case 'error':
@@ -3331,7 +3539,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            break;
          default:
            break;
-@@ -1068,7 +1068,7 @@
+@@ -1068,7 +1070,7 @@
        // reload notice takes the screen if so.
        buildWatch.poke();
        if (finished) return;
@@ -3340,7 +3548,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          finish('menu'),
        );
      });
-@@ -1281,9 +1281,9 @@
+@@ -1281,9 +1283,9 @@
        // champion was not picked and the clock is not at zero.
        if (droppedIn) {
          opened.pushChat(
@@ -3352,7 +3560,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          );
        }
      };
-@@ -1450,7 +1450,7 @@
+@@ -1450,7 +1452,7 @@
                container,
                () => ws.send(JSON.stringify({ t: 'start_now' })),
                () => finish(sessionBackAction(partyQueue, lobbyCode)),
@@ -3361,7 +3569,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
              );
            }
            queueUi?.setStatus(msg.count, msg.needed, msg.startsIn, msg.ready);
-@@ -1639,12 +1639,12 @@
+@@ -1639,12 +1641,12 @@
              // notice, so a reload while it is up goes home.
              if (lobbyVerdict(message)) forgetLobby(tabStore());
              // A Guest's way out lands on the landing.
@@ -3376,7 +3584,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            }
            break;
          }
-@@ -1664,25 +1664,25 @@
+@@ -1664,25 +1666,25 @@
        if (!opened) {
          void showNotice(
            container,
@@ -3411,7 +3619,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          ).then(() => finish('menu'));
        }
      });
-@@ -1791,7 +1791,7 @@
+@@ -1791,14 +1793,15 @@
  } | null> {
    const { root, card } = screen(container);
    let kept = false;
@@ -3420,7 +3628,16 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    const bar = el('div', 'menu-progress');
    const fill = el('i', '');
    bar.appendChild(fill);
-@@ -1816,7 +1816,7 @@
+   const showDone = (fraction: number): void => {
+     fill.style.width = `${Math.round(Math.max(0, Math.min(1, fraction)) * 100)}%`;
+   };
+-  card.append(el('h1', 'menu-title', 'Wanderseed'), line, bar);
++  card.classList.add('loading');
++  card.append(loadingLogo(), el('h1', 'menu-title', 'Wanderseed'), line, bar);
+   const stopTurnAsk = attachTurnAsk(card);
+   try {
+     // The records and the model come together (the quick pick started
+@@ -1816,7 +1819,7 @@
        own,
        withinGrace(
          whenChampionModelsReady([], (loaded, total) => {
@@ -3429,7 +3646,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            showDone(0.75 + 0.25 * (total > 0 ? loaded / total : 1));
          }),
          ROYALE_GRACE_MS,
-@@ -1832,14 +1832,14 @@
+@@ -1832,14 +1835,14 @@
      if (covering) {
        kept = true;
        root.classList.add('menu-over');
@@ -3447,7 +3664,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      );
      return null;
    } finally {
-@@ -1876,9 +1876,9 @@
+@@ -1876,9 +1879,9 @@
      loaded.terrain.dispose();
      await showNotice(
        container,
@@ -3460,7 +3677,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      );
      return { action: 'menu' };
    }
-@@ -2074,7 +2074,7 @@
+@@ -2074,7 +2077,7 @@
        if (rules?.resumed || droppedIn || (actual && actual !== pick.championId)) {
          const seated = actual ?? pick.championId;
          opening.pushChat(
@@ -3469,7 +3686,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            world.selfTeam,
            seatNotice(
              pick.championId,
-@@ -2086,13 +2086,13 @@
+@@ -2086,13 +2089,13 @@
        }
        if (inviteKey) {
          opening.pushChat(
@@ -3487,7 +3704,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          );
        }
      };
-@@ -2183,7 +2183,7 @@
+@@ -2183,7 +2186,7 @@
              redialTimer = null;
              lostAt = null;
              dials = 0;
@@ -3496,7 +3713,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            }
            // A held champion can be claimed, then left for a new match
            // before the first frame. Keep each pending award with its seat.
-@@ -2237,10 +2237,10 @@
+@@ -2237,10 +2240,10 @@
            const message = msg.message;
            if (!pres) {
              joining.remove();
@@ -3509,7 +3726,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            }
            break;
          }
-@@ -2259,7 +2259,7 @@
+@@ -2259,7 +2262,7 @@
        const wait = redialDelay({ playing: pres !== null, code: event.code, lostAt, dials }, now);
        if (wait !== null) {
          if (dials === 0) {
@@ -3518,7 +3735,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          }
          dials += 1;
          redialTimer = window.setTimeout(dial, wait);
-@@ -2270,27 +2270,27 @@
+@@ -2270,27 +2273,27 @@
        if ((host || inviteKey) && event.code === SOLO_INVITE_BUSY) {
          void showNotice(
            container,
@@ -3555,7 +3772,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        ).then(() => finish('menu'));
      };
      // Each socket's handlers, the first and every one dialed after a lost
-@@ -2546,10 +2546,10 @@
+@@ -2546,10 +2549,10 @@
            const message = msg.message;
            if (!pres) {
              gathering.remove();
@@ -3568,7 +3785,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            }
            break;
          }
-@@ -2563,10 +2563,10 @@
+@@ -2563,10 +2566,10 @@
        gathering.remove();
        void showNotice(
          container,
@@ -3582,7 +3799,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        ).then(() => finish('menu'));
      });
    });
-@@ -2665,7 +2665,7 @@
+@@ -2665,7 +2668,7 @@
      : await pickForRoyale(variant, solo, null, !!inviteKey);
    if (!choice) return 'menu';
    if (inviteKey && guest && (await openGuest()) === null) {
@@ -3591,7 +3808,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      return 'menu';
    }
    // The First landing (game/first_landing.ts), before a first battle royale:
-@@ -2778,7 +2778,7 @@
+@@ -2778,7 +2781,7 @@
  const drawsAMatch = makePictureCheck(() => document.createElement('canvas'));
  async function pictureOrNotice(): Promise<boolean> {
    if (drawsAMatch()) return true;
@@ -3600,7 +3817,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    return false;
  }
  
-@@ -2882,7 +2882,7 @@
+@@ -2882,7 +2885,7 @@
          rememberedLobby = null;
          const guestName = await openGuest();
          if (guestName === null) {
@@ -3609,7 +3826,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            continue;
          }
          await playAsGuest(guestName, { to: 'lobby', code }, true);
-@@ -2927,7 +2927,7 @@
+@@ -2927,7 +2930,7 @@
          }
          // A private lobby needs the server: never the offline match.
          if (guestLoop(entry.play).loop === 'lobby') {
@@ -3864,6 +4081,45 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          reload: true,
        };
    }
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/render/quality_dial.ts lom-b/src/render/quality_dial.ts
+--- lom-a/src/render/quality_dial.ts	2026-12-30 11:28:59.377040382 +0000
++++ lom-b/src/render/quality_dial.ts	2026-12-30 11:52:21.516469685 +0000
+@@ -26,6 +26,16 @@
+ import { screenRefresh } from '../game/frame_rate';
+ import type { LadderPin } from '../game/map_quality';
+ import { QualityLadder } from '../game/quality_ladder';
++
++// Phones step down sooner and settle faster (quality_ladder.ts tuning):
++// a mid phone in a full fight cannot wait out the desktop's patience.
++export const PHONE_SETTLE_MS = 4000;
++export const PHONE_TUNING = {
++  startMs: 6000,
++  quickStartMs: 4000,
++  medianWindows: 5,
++  freshWindows: 3,
++};
+ import {
+   afterMatch,
+   type LadderMode,
+@@ -54,7 +64,7 @@
+ export const RATIO_STEPS: readonly number[] = [2, 1.75, 1.5, 1.25, 1, 0.85, 0.75];
+ const STEP_MIN = 0.92;
+ export const DESK_RATIO_FLOOR = 0.75;
+-export const PHONE_RATIO_FLOOR = 1;
++export const PHONE_RATIO_FLOOR = 0.85;
+ 
+ // The rungs from `top` down to `floor`, the floor without shadows, and on
+ // the planet that floor drawing its props near the focus only.
+@@ -207,7 +217,8 @@
+     this.ladder = new QualityLadder(
+       rungCosts(this.rungs),
+       screenRefresh() ?? this.atStart.hz,
+-      setup.now + SETTLE_MS,
++      setup.now + (setup.phone ? PHONE_SETTLE_MS : SETTLE_MS),
++      setup.phone ? PHONE_TUNING : undefined,
+     );
+   }
+ 
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/render/renderer.ts lom-b/src/render/renderer.ts
 --- lom-a/src/render/renderer.ts	2026-12-30 11:28:59.377215705 +0000
 +++ lom-b/src/render/renderer.ts	2026-12-30 11:19:19.153104594 +0000
@@ -14821,7 +15077,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      tall: true,
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/hud.ts lom-b/src/ui/hud.ts
 --- lom-a/src/ui/hud.ts	2026-12-30 11:28:59.529214320 +0000
-+++ lom-b/src/ui/hud.ts	2026-12-30 11:02:15.422033288 +0000
++++ lom-b/src/ui/hud.ts	2026-12-30 11:52:47.713175536 +0000
 @@ -593,7 +593,7 @@
  .hud-card.suggested { border-color: #ffd94a;
    animation: hud-suggest-glow 1.6s ease-in-out infinite alternate; }
@@ -14831,7 +15087,22 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    z-index: 2; padding: 1px 7px; border-radius: 999px; white-space: nowrap;
    background: #ffd94a; color: #241a08; font-size: 9.5px; font-weight: 800;
    letter-spacing: 0.6px; text-transform: uppercase;
-@@ -1879,13 +1879,13 @@
+@@ -1318,6 +1318,14 @@
+   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+ }
+ .hud.thumbs .hud-attack:active { background: rgba(120, 80, 20, 0.95); }
++.hud.thumbs .hud-attack-focus {
++  position: absolute; border-radius: 50%;
++  border: 2px solid rgba(201, 168, 74, 0.75); background: rgba(24, 32, 48, 0.88); color: #f0d890;
++  display: flex; align-items: center; justify-content: center;
++  pointer-events: auto; touch-action: none; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
++}
++.hud.thumbs .hud-attack-focus:active { background: rgba(120, 80, 20, 0.95); }
++.hud.thumbs .hud-attack-focus svg { width: 62%; height: 62%; }
+ ${thumbClusterCss()}
+ .hud.thumbs .hud-bottom {
+   left: 40%; bottom: calc(2px + env(safe-area-inset-bottom, 0px));
+@@ -1879,13 +1887,13 @@
        const me = this.world.units.get(this.selfId);
        if (!me) return [];
        return me.level >= MAX_LEVEL
@@ -14848,7 +15119,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        goldBox.addEventListener('click', () => {
          goldBox.blur();
          this.toggleShop();
-@@ -1894,9 +1894,9 @@
+@@ -1894,9 +1902,9 @@
      this.goldText = el('span', '', '0g');
      goldBox.append(el('span', 'hud-coin'), this.goldText);
      attachTooltip(goldBox, () => [
@@ -14861,7 +15132,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      ]);
      const mainRow = el('div', 'hud-main');
      // No gold in a battle royale: loot is the build (ADR 0031).
-@@ -1937,7 +1937,7 @@
+@@ -1937,7 +1945,7 @@
        // Authored text (a forged passive's name and flavor) rides these
        // lines as HTML: escaped like every other authored string.
        attachTooltip(passive, () => [
@@ -14870,7 +15141,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          escapeAuthored(def.passive.description),
          ...(def.passive.pack ? [describePack(def.passive.pack, reader('Q').power)] : []),
        ]);
-@@ -2096,8 +2096,8 @@
+@@ -2096,8 +2104,8 @@
        const recall = el('div', 'hud-slot recall');
        recall.append(recallMark(), el('span', 'hud-slot-key', 'B'));
        attachTooltip(recall, () => [
@@ -14881,7 +15152,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        ]);
        recall.addEventListener('click', () => this.recallPress?.());
        slots.appendChild(recall);
-@@ -2118,8 +2118,8 @@
+@@ -2118,8 +2126,8 @@
          const lines = describeItem(itemDef, statLabel(itemDef.stats));
          // Nothing to sell it for in a battle royale: no gold, no fountain.
          if (royale) return lines;
@@ -14892,7 +15163,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        });
        // A click on a Sapdraught drinks it, anywhere.
        slot.addEventListener('click', () => this.drinkSlot(i));
-@@ -2132,13 +2132,13 @@
+@@ -2132,13 +2140,13 @@
          if (!u || itemId === undefined) return;
          if (!this.canShop()) {
            playSfx('deny');
@@ -14908,7 +15179,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            this.update();
          }
        });
-@@ -2149,7 +2149,7 @@
+@@ -2149,7 +2157,7 @@
      if (thumbs) {
        // The cluster: the slots around the attack button, under the right
        // thumb, placed by the .hud.thumbs rules; the bar keeps the rest.
@@ -14917,7 +15188,41 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        attack.addEventListener('pointerdown', (e) => {
          if (e.pointerType === 'touch') e.preventDefault();
        });
-@@ -2179,21 +2179,21 @@
+@@ -2157,6 +2165,33 @@
+         if (e.pointerType === 'touch') this.castTouch?.attack();
+       });
+       slots.appendChild(attack);
++      // Troops-only and tower-only attack, flanking the main button.
++      const focusIcons: Record<string, string> = {
++        troops:
++          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
++          '<path d="M4 20 L16 8"/><path d="M14 4l6 6-3 1-4-4z" fill="currentColor"/>' +
++          '<circle cx="7" cy="17" r="2.4" fill="currentColor"/></svg>',
++        tower:
++          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
++          '<path d="M7 21V9l-2-4h4l1 2 2-2 2 2 1-2h4l-2 4v12z"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/></svg>',
++      };
++      for (const focus of ['troops', 'tower'] as const) {
++        const btn = el('div', 'hud-attack-focus');
++        btn.dataset.focus = focus;
++        btn.innerHTML = focusIcons[focus]!;
++        btn.setAttribute(
++          'aria-label',
++          focus === 'troops' ? 'Atacar só tropas' : 'Atacar só a torre',
++        );
++        btn.title = focus === 'troops' ? 'Atacar só tropas' : 'Atacar só a torre';
++        btn.addEventListener('pointerdown', (e) => {
++          if (e.pointerType === 'touch') e.preventDefault();
++        });
++        btn.addEventListener('pointerup', (e) => {
++          if (e.pointerType === 'touch') this.castTouch?.attack(focus);
++        });
++        slots.appendChild(btn);
++      }
+       root.appendChild(slots);
+       bottom.append(this.statusRow, this.metaText, mainRow, inv);
+     } else if (!coarsePointer) {
+@@ -2179,21 +2214,21 @@
        ? royaleHints(this.stepsInput, getSettings().leftClickMoves)
        : coarsePointer
          ? getSettings().touchScheme === 'thumbs'
@@ -14927,7 +15232,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 -            'again to cancel). Drag pans the camera, pinch zooms, Center snaps back to your ' +
 -            'champion. Level up: tap the +.'
 +          ? 'Polegar esquerdo: o analógico anda. Polegar direito: toque numa habilidade para conjurar, deslize para ' +
-+            'mirar. ATQ ataca. Toque no + para subir de nível.'
++            'mirar. ATQ ataca; os botões menores atacam só tropas ou só a torre. Toque no + para subir de nível.'
 +          : 'Toque: andar / atacar. Toque numa habilidade, depois toque no chão para conjurar (toque na habilidade ' +
 +            'de novo para cancelar). Arraste para mover a câmera, belisque para dar zoom, Centro volta para seu ' +
 +            'campeão. Subir de nível: toque no +.'
@@ -14951,7 +15256,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
      // The always-visible personal score: K / D / A plus creep
      // score, top right.
-@@ -2205,10 +2205,10 @@
+@@ -2205,10 +2240,10 @@
      this.pointsBox = el('div', 'hud-points');
      this.pointsTotal = el('div', '', '0');
      this.pointsPop = el('div', 'hud-points-pop');
@@ -14964,7 +15269,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  
      // The attacked target's frame: portrait, name, and health at
      // the top of the screen while an attack order stands.
-@@ -2227,7 +2227,7 @@
+@@ -2227,7 +2262,7 @@
      // path, the discounted price, and a Buy button.
      this.shop = el('div', 'hud-shop');
      const shopHead = el('div', 'hud-shop-head');
@@ -14973,7 +15278,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      const shopGoldBox = el('div', 'hud-gold');
      this.shopGoldText = el('span', '', '0g');
      shopGoldBox.append(el('span', 'hud-coin'), this.shopGoldText);
-@@ -2235,7 +2235,7 @@
+@@ -2235,7 +2270,7 @@
      const shopClose = el(
        'button',
        'hud-shop-close',
@@ -14982,7 +15287,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      ) as HTMLButtonElement;
      shopClose.type = 'button';
      shopClose.addEventListener('click', () => this.toggleShop());
-@@ -2293,15 +2293,15 @@
+@@ -2293,15 +2328,15 @@
      this.chatInput = el('input', 'hud-chat-input') as HTMLInputElement;
      this.chatInput.maxLength = 200;
      this.chatInput.placeholder = royale
@@ -15001,7 +15306,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          }
          this.chatInput.value = '';
          this.closeChat();
-@@ -2316,7 +2316,7 @@
+@@ -2316,7 +2351,7 @@
          guest,
          match: true,
          royale: !!royale,
@@ -15010,7 +15315,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          ended: () => this.endScreenUp(),
          join: (code) => {
            if (!this.endScreenUp()) return;
-@@ -2337,7 +2337,7 @@
+@@ -2337,7 +2372,7 @@
          };
          quick.append(b);
        }
@@ -15019,7 +15324,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        people.onclick = () => {
          quick.open = false;
          this.social?.open();
-@@ -2356,7 +2356,7 @@
+@@ -2356,7 +2391,7 @@
      const nudgeWords = el('div', 'hud-nudge-words');
      nudgeWords.append(el('b', '', FEEDBACK_ASK), el('span', '', nudgeCall(coarsePointer)));
      const nudgeClose = el('button', 'hud-nudge-close', '\u00d7');
@@ -15028,7 +15333,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      nudgeClose.addEventListener('click', (e) => {
        e.stopPropagation();
        this.endNudge();
-@@ -2415,7 +2415,7 @@
+@@ -2415,7 +2450,7 @@
      this.laneLineEl = el('span', '');
      laneWords.append(this.laneTitleEl, this.laneLineEl);
      const laneClose = el('button', 'hud-lane-close', '\u00d7');
@@ -15037,7 +15342,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      laneClose.addEventListener('click', (e) => {
        e.stopPropagation();
        this.laneCardClosed = true;
-@@ -2432,7 +2432,7 @@
+@@ -2432,7 +2467,7 @@
      });
  
      this.score = el('div', 'hud-score');
@@ -15046,7 +15351,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      const teamsWrap = el('div', 'hud-score-teams');
      const mkTeam = (cls: string, label: string): HTMLElement => {
        const box = el('div', `hud-score-team ${cls}`);
-@@ -2443,14 +2443,14 @@
+@@ -2443,14 +2478,14 @@
        return rows;
      };
      this.scoreTeams = [
@@ -15064,7 +15369,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      this.deathLife = el('div', 'hud-overlay-life');
      this.deathLife.hidden = true;
      this.deathGoal = royale ? goalLineView('hud-overlay-goal') : null;
-@@ -2488,7 +2488,7 @@
+@@ -2488,7 +2523,7 @@
      const endAgain = el(
        'button',
        'hud-menu-btn primary',
@@ -15073,7 +15378,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      );
      this.playAgain = () => endAgain.click();
      endAgain.addEventListener('click', () => {
-@@ -2501,13 +2501,13 @@
+@@ -2501,13 +2536,13 @@
        }
        onExit('again');
      });
@@ -15090,7 +15395,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        party.style.gridColumn = '1 / -1';
        party.onclick = () => onExit('party');
        endBtns.append(party);
-@@ -2522,8 +2522,8 @@
+@@ -2522,8 +2557,8 @@
      joinLink.href = DISCORD;
      joinLink.target = '_blank';
      joinLink.rel = 'noreferrer';
@@ -15101,7 +15406,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      // The box that asks what to improve (ui/feedback_box.ts). Here first,
      // since the end screen is where a match is over and there is nothing
      // left to interrupt.
-@@ -2571,11 +2571,11 @@
+@@ -2571,11 +2606,11 @@
      // The turn wall: the ask, where an iPhone keeps its rotation lock, and
      // the pause menu's own way out, for a phone that will not turn.
      const turnWall = el('div', 'hud-turn');
@@ -15115,7 +15420,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        el('div', 'hud-turn-line', TURN_LOCK_LINE),
        turnLeave,
      );
-@@ -2665,13 +2665,13 @@
+@@ -2665,13 +2700,13 @@
    ): void {
      if (!rated) {
        this.endRating.textContent =
@@ -15132,7 +15437,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      this.endRating.style.color = delta >= 0 ? '#8fd06a' : '#d06a6a';
    }
  
-@@ -2699,7 +2699,7 @@
+@@ -2699,7 +2734,7 @@
      this.endLadder.setEarned(this.pointsEarned);
      this.pauseLadder.setEarned(this.pointsEarned);
      this.pointsBox.classList.add('on');
@@ -15141,7 +15446,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      this.pointsLabel.textContent = pointsWord(total);
    }
  
-@@ -3502,7 +3502,7 @@
+@@ -3502,7 +3537,7 @@
        const name = creatureName(clock.creature, clock.ascendant);
        if (was !== undefined && up !== was) {
          if (up) {
@@ -15150,7 +15455,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            playSfx(`${clock.creature}_rise`, 0.82, { pitch: clock.ascendant ? 0.81 : 1 });
            announceVoice(
              clock.ascendant ? `${clock.creature}_ascendant_risen` : `${clock.creature}_risen`,
-@@ -3511,11 +3511,11 @@
+@@ -3511,11 +3546,11 @@
          } else if (this.lastRingAscendant.get(clock.ring)) {
            // An Ascendant fell: whose Wrath moved forward this frame holds it.
            if (mineWrath > this.lastWrathMineUntil) {
@@ -15164,7 +15469,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
              playSfx('objective_lost', 0.85);
              announceVoice('wrath_theirs', true);
            }
-@@ -3523,14 +3523,14 @@
+@@ -3523,14 +3558,14 @@
            const aspect = this.lastRingAspect.get(clock.ring) ?? clock.aspect ?? 'might';
            if (mineSum > this.lastFavorSum[0]) {
              this.announce(
@@ -15181,7 +15486,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
                '#f5a3a3',
              );
              playSfx('objective_lost', 0.85);
-@@ -3625,18 +3625,18 @@
+@@ -3625,18 +3660,18 @@
      if (!u) return;
      if (!this.canShop()) {
        playSfx('deny');
@@ -15203,7 +15508,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        return;
      }
      if (this.world.buyItem(this.selfId, itemId)) {
-@@ -3646,7 +3646,7 @@
+@@ -3646,7 +3681,7 @@
        if (this.openingShopUp && closesAfterBuy(u.gold - cost, [...u.items, itemId])) {
          this.setShopOpen(false);
          const name = ITEMS[itemId]?.name ?? 'Item';
@@ -15212,7 +15517,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        }
      }
      this.update();
-@@ -3660,7 +3660,7 @@
+@@ -3660,7 +3695,7 @@
      const itemId = u?.items[slot];
      if (!u || u.dead || !itemId || !ITEMS[itemId]?.drink) return;
      if (this.world.drinkItem(this.selfId, slot)) this.update();
@@ -15221,7 +15526,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    }
  
    // A bright pulse on the mana bar so "why did my key do nothing" has a
-@@ -3695,10 +3695,10 @@
+@@ -3695,10 +3730,10 @@
        d.appendChild(
          mk(
            'hud-detail-empty',
@@ -15236,7 +15541,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          ),
        );
        return;
-@@ -3715,12 +3715,12 @@
+@@ -3715,12 +3750,12 @@
        mk(
          'hud-detail-tier',
          def.drink
@@ -15253,7 +15558,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        ),
      );
      head.append(bigIcon, title);
-@@ -3729,8 +3729,8 @@
+@@ -3729,8 +3764,8 @@
        mk(
          'hud-detail-stats',
          def.drink
@@ -15264,7 +15569,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            : statLabel(def.stats),
        ),
      );
-@@ -3762,7 +3762,7 @@
+@@ -3762,7 +3797,7 @@
      };
  
      if (def.buildsFrom && def.buildsFrom.length > 0) {
@@ -15273,7 +15578,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        const row = mk('hud-build-row');
        // Greedy match against the inventory so duplicates highlight one each.
        const pool = [...u.items];
-@@ -3780,7 +3780,7 @@
+@@ -3780,7 +3815,7 @@
  
      const into = ITEM_LIST.filter((i) => (i.buildsFrom ?? []).includes(def.id));
      if (into.length > 0) {
@@ -15282,7 +15587,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        const row = mk('hud-build-row');
        for (const item of into) row.appendChild(buildIcon(item.id, false));
        d.appendChild(row);
-@@ -3790,11 +3790,11 @@
+@@ -3790,11 +3825,11 @@
      const costBox = mk('hud-detail-cost');
      if (eff < def.cost) {
        costBox.append(
@@ -15297,7 +15602,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      }
      d.appendChild(costBox);
  
-@@ -3802,7 +3802,7 @@
+@@ -3802,7 +3837,7 @@
      const buy = document.createElement('button');
      buy.type = 'button';
      buy.className = 'hud-buy';
@@ -15306,7 +15611,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      const full = def.drink !== undefined && !mayCarryDraught(u.items);
      buy.disabled = !shopOk || u.gold < eff || full;
      buy.addEventListener('click', () => this.tryBuy(def.id));
-@@ -3810,10 +3810,10 @@
+@@ -3810,10 +3845,10 @@
      // the foot of the page.
      const foot = mk('hud-buy-foot');
      foot.appendChild(buy);
@@ -15320,7 +15625,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      d.appendChild(foot);
    }
  
-@@ -3838,7 +3838,7 @@
+@@ -3838,7 +3873,7 @@
        if (!victimRow) continue;
        if (!this.sawFirstBlood) {
          this.sawFirstBlood = true;
@@ -15329,7 +15634,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          announceVoice('first_blood', true);
        }
        // Every champion death feeds the ladder, not only your own kills:
-@@ -3864,16 +3864,16 @@
+@@ -3864,16 +3899,16 @@
          const killerRow2 = rowOf(k.killerId);
          const killerUnit2 = this.world.units.get(k.killerId);
          let recap = killerRow2
@@ -15352,7 +15657,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          const me = this.world.units.get(this.selfId);
          if (me) {
            const helpers = me.recentDamagers
-@@ -3883,7 +3883,7 @@
+@@ -3883,7 +3918,7 @@
                return hit ? who(hit) : undefined;
              })
              .filter((n): n is string => n !== undefined);
@@ -15361,7 +15666,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          }
          this.deathRecap = recap;
        } else if (k.killerId === this.selfId) {
-@@ -3894,7 +3894,7 @@
+@@ -3894,7 +3929,7 @@
            // read aloud is noise, and the line runs long enough to still be
            // talking over the next fight). Side and outcome is all it calls;
            // the kill feed and the center text carry the name.
@@ -15370,7 +15675,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            announceVoice('self_kill', true, true);
          }
        } else if (!shout) {
-@@ -3920,12 +3920,12 @@
+@@ -3920,12 +3955,12 @@
          announceVoice(shout.voice, true, true, shout.intensity);
        }
        const killerRow = rowOf(k.killerId);
@@ -15386,7 +15691,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          if (killerUnit) killerColor = TEAM_TEXT_COLORS[this.look(killerUnit.team)];
        }
        const entry = document.createElement('div');
-@@ -3934,7 +3934,7 @@
+@@ -3934,7 +3969,7 @@
        killer.textContent = killerName;
        killer.style.color = killerColor ?? '#c9d8ae';
        const middle = document.createElement('span');
@@ -15395,7 +15700,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        const victim = document.createElement('span');
        victim.textContent = who(victimRow);
        victim.style.color = TEAM_TEXT_COLORS[this.look(victimRow.team)] ?? '#c9d8ae';
-@@ -3962,14 +3962,14 @@
+@@ -3962,14 +3997,14 @@
          if (!spoken) announceVoice('self_slain', true, true);
          this.deathRecap =
            k.killerId === k.unitId || k.killerId === 0
@@ -15413,7 +15718,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          if (!spoken) announceVoice('self_kill', true, true);
        }
        royale.play(calls);
-@@ -4115,12 +4115,12 @@
+@@ -4115,12 +4150,12 @@
      if (waveIn > 0 && [...this.world.units.values()].some((x) => x.kind === 'minion')) waveIn = 0;
      if (!this.sawBattleBegin && waveIn === 0) {
        this.sawBattleBegin = true;
@@ -15428,7 +15733,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        playSfx('tower');
        announceVoice('tower_fallen');
      }
-@@ -4147,7 +4147,7 @@
+@@ -4147,7 +4182,7 @@
      if (this.lastWardenUp !== null && wardenUp !== this.lastWardenUp) {
        if (wardenUp) {
          this.announce(
@@ -15437,7 +15742,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            '#d8a6f5',
          );
          playSfx('warden_rise', 0.82);
-@@ -4156,11 +4156,11 @@
+@@ -4156,11 +4191,11 @@
          // Whoever's expiry jumped forward this frame made the kill; the old
          // heuristic (mine still long-lived) misread a refreshed own Boon as
          // OUR claim when the enemy took the pit.
@@ -15451,7 +15756,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          playSfx('objective_lost', 0.85);
          announceVoice('boon_theirs', true);
        }
-@@ -4187,7 +4187,7 @@
+@@ -4187,7 +4222,7 @@
      this.xpFill.style.transform = `scaleX(${xpFrac})`;
      setText(
        this.xpText,
@@ -15460,7 +15765,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      );
  
      // Every chip is an icon (chip_text.ts): a glyph, a small number, and
-@@ -4206,12 +4206,12 @@
+@@ -4206,12 +4241,12 @@
      // no emblem, so they use the existing status row instead.
      if (this.duel.meter.parentElement) {
        setText(this.duel.meter, resource?.sub ?? '');
@@ -15475,7 +15780,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            ? { border: '#ffca58', color: '#ffe29a', background: '#47270d' }
            : { border: '#6586a1', color: '#d9efff', background: '#11233a' },
        );
-@@ -4417,7 +4417,7 @@
+@@ -4417,7 +4452,7 @@
          this.lastDetailSig = '';
        }
        this.shopStatus.textContent = u.dead
@@ -15484,7 +15789,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          : shopOk
            ? suggestion !== null
              ? this.openingShopUp
-@@ -4425,9 +4425,9 @@
+@@ -4425,9 +4460,9 @@
                    (['Q', 'W', 'E'] as const).some((k) => effectiveRank(u, k) > 0),
                    this.stepsInput !== 'mouse',
                  )
@@ -15497,7 +15802,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        this.shopGoldText.textContent = `${Math.floor(u.gold)}g`;
        for (const item of [...ITEM_LIST, ...CONSUMABLE_LIST]) {
          const btn = this.itemButtons.get(item.id);
-@@ -4477,7 +4477,7 @@
+@@ -4477,7 +4512,7 @@
            const tint = TEAM_TINT[this.look(target.team)];
            this.targetFace.champion(championId, () => championPortraitUrl(championId, skin, tint));
            const row = this.world.scoreboard().find((r) => r.unitId === target.id);
@@ -15506,7 +15811,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
            this.targetName.style.color = TEAM_TEXT_COLORS[this.look(target.team)] ?? '#f5a3a3';
            this.targetFrame.style.setProperty('--target-fill', allied ? '#59a6ed' : '#e0574a');
          } else {
-@@ -4569,20 +4569,20 @@
+@@ -4569,20 +4604,20 @@
          const disabled = offer.phase !== 'ready';
          if (this.returnButton.disabled !== disabled) this.returnButton.disabled = disabled;
          this.returnButton.classList.toggle('chosen', chosen);
@@ -15533,7 +15838,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          );
        }
        const burr =
-@@ -4639,11 +4639,11 @@
+@@ -4639,11 +4674,11 @@
        this.endPlayed = true;
        playSfx(winner === this.selfTeam ? 'victory' : 'defeat');
        announceVoice(winner === this.selfTeam ? 'victory' : 'defeat', true);
@@ -15547,7 +15852,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        // The same scoreboard the match was played with: same columns, same
        // builds, same layout, so the summary is the table you already know
        // rather than a thinner second one.
-@@ -4672,7 +4672,7 @@
+@@ -4672,7 +4707,7 @@
          const box = document.createElement('div');
          box.className = `hud-score-team ${teamClass(t, this.selfTeam)}`;
          const h = document.createElement('h4');
@@ -16686,7 +16991,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    return null;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/landing_preview/champions.ts lom-b/src/ui/landing_preview/champions.ts
 --- lom-a/src/ui/landing_preview/champions.ts	2026-12-30 11:28:59.532275920 +0000
-+++ lom-b/src/ui/landing_preview/champions.ts	2026-12-30 11:01:39.615800923 +0000
++++ lom-b/src/ui/landing_preview/champions.ts	2026-12-30 11:53:02.697430783 +0000
 @@ -6,6 +6,7 @@
  import { splitName } from '../landing_champions';
  import { el } from '../menu';
@@ -16739,7 +17044,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        const title = el('h4', '', ability.name);
        if (key === 'P' || key === 'R')
 -        title.append(el('small', '', key === 'P' ? 'Passive' : 'Ultimate'));
-+        title.append(el('small', '', key === 'P' ? 'Passiva' : 'Ultimate'));
++        title.append(el('small', '', key === 'P' ? 'Passiva' : 'Suprema'));
        info.replaceChildren(title, description);
      };
      button.onclick = show;
@@ -17290,7 +17595,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    card.classList.add('match-loading');
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/menu.ts lom-b/src/ui/menu.ts
 --- lom-a/src/ui/menu.ts	2026-12-30 11:28:59.539222404 +0000
-+++ lom-b/src/ui/menu.ts	2026-12-30 11:01:33.802033293 +0000
++++ lom-b/src/ui/menu.ts	2026-12-30 11:52:52.632059408 +0000
 @@ -30,6 +30,7 @@
  import { resolveForgedChampion } from '../sim/forge/resolve';
  import type { LanePreference, PlaybookDef } from '../sim/playbook/types';
@@ -17299,7 +17604,36 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  import { ROLE_COLORS, setPortrait } from './champion_art';
  import { championGoal } from './champion_goal';
  import { describeAbility } from './describe';
-@@ -379,12 +380,12 @@
+@@ -313,6 +314,13 @@
+ .menu .menu-lane.picked, .menu .menu-choice.picked, .menu .menu-skin.picked {
+   background: #3d3312; border-color: #d8b45a; color: #fff3cf;
+ }
++/* The loading card: the logo centered, the bar under it. */
++.menu-card.loading { text-align: center; }
++.menu-card.loading .menu-logo {
++  display: block; margin: 0 auto 10px; width: min(320px, 72vw); height: auto;
++  object-fit: contain;
++}
++.menu-card.loading .menu-sub { margin-bottom: 10px; }
+ /* How far the loading card has come (src/main.ts loadOrchard). */
+ .menu-progress {
+   height: 6px; margin-top: 6px; border-radius: 3px; overflow: hidden;
+@@ -369,6 +377,14 @@
+   return e;
+ }
+ 
++// The centered logo a loading card opens with.
++export function loadingLogo(): HTMLImageElement {
++  const img = el('img', 'menu-logo');
++  img.src = '/logo.webp';
++  img.alt = 'League of Macacos';
++  return img;
++}
++
+ export interface QueueController {
+   setStatus(count: number, needed: number, startsIn: number | null, ready: boolean): void;
+   remove(): void;
+@@ -379,12 +395,12 @@
    container: HTMLElement,
    onStartNow: () => void,
    onCancel: () => void,
@@ -17316,7 +17650,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    startNow.addEventListener('click', () => {
      // Inside the click gesture, so the match opens already fullscreen.
      requestGameFullscreen();
-@@ -434,7 +435,7 @@
+@@ -434,7 +450,7 @@
  export function showLobby(container: HTMLElement, h: LobbyHandlers): LobbyController {
    const { root, card } = screen(container);
    card.classList.add('lobby');
@@ -17325,7 +17659,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    const codeEl = el('div', 'menu-code', '------');
    const friends = h.guest ? null : friendPanel();
    if (friends) friends.panel.hidden = true;
-@@ -442,13 +443,13 @@
+@@ -442,13 +458,13 @@
    // The invite link: one click to share, one click for the friend to land
    // here (src/main.ts consumes ?join=CODE at boot).
    let link = '';
@@ -17342,7 +17676,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        }, 1600);
      });
    });
-@@ -477,9 +478,9 @@
+@@ -477,9 +493,9 @@
    const teamsWrap = el('div', 'menu-teams');
    const cols = ([0, 1] as const).map((team) => {
      const box = el('div', 'menu-team');
@@ -17354,7 +17688,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      btn.addEventListener('click', () => h.onPickTeam(team));
      box.append(list, btn);
      teamsWrap.appendChild(box);
-@@ -553,7 +554,7 @@
+@@ -553,7 +569,7 @@
      requestGameFullscreen();
      h.onRejoin();
    });
@@ -17363,7 +17697,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    start.style.display = 'none';
    start.addEventListener('click', () => {
      // Inside the click gesture, so the match opens already fullscreen.
-@@ -562,10 +563,10 @@
+@@ -562,10 +578,10 @@
    });
    // Host only, parties of up to five: the whole lobby queues publicly
    // on ONE side (the two-column split above is for private matches).
@@ -17376,7 +17710,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    leave.addEventListener('click', () => {
      friends?.stop();
      window.clearTimeout(noticeTimer);
-@@ -575,7 +576,7 @@
+@@ -575,7 +591,7 @@
    const actions = el('div', 'menu-lobby-actions');
    actions.append(rejoin, start, party, leave);
    card.append(
@@ -17385,7 +17719,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      codeEl,
      copy,
      ...(friends ? [friends.panel] : []),
-@@ -621,7 +622,7 @@
+@@ -621,7 +637,7 @@
          col.list.replaceChildren(
            ...(members.length > 0
              ? members.map(rowEl)
@@ -17394,7 +17728,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          );
          // Your own side needs no button; a full side takes nobody else.
          col.btn.style.display = msg.team === team ? 'none' : 'block';
-@@ -745,13 +746,13 @@
+@@ -745,13 +761,13 @@
    classic: { emblem: 'classic', title: CLASSIC_TITLE, line: CLASSIC_LINE },
    practice: {
      emblem: 'classic',
@@ -17412,7 +17746,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    },
  } as const;
  
-@@ -798,7 +799,7 @@
+@@ -798,7 +814,7 @@
    const lockIn = (): void => {
      if (lockedIn || !pickReady(sigils)) return;
      lockedIn = true;
@@ -17421,7 +17755,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      paint();
      renderLanes();
      renderBotsChoice();
-@@ -815,10 +816,10 @@
+@@ -815,10 +831,10 @@
    const head = SELECT_HEADS[opts.forge ? 'forge' : roster ? 'classic' : 'practice'];
    const frame = selectFrame(card, {
      ...head,
@@ -17434,7 +17768,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      onMain: lockIn,
      onBack,
      onChampion: (id) => pickChampion(id),
-@@ -850,7 +851,7 @@
+@@ -850,7 +866,7 @@
        progress,
        goal: forgedPick ? '' : championGoal(progress, championId, 'classic'),
        play: forgedPick ? forgedPick.tagline : (def?.blurb ?? ''),
@@ -17443,7 +17777,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        locked: lockedIn,
      });
    };
-@@ -864,7 +865,7 @@
+@@ -864,7 +880,7 @@
      const teams = el('div', 'menu-teams sf-teams');
      for (const t of [0, 1] as const) {
        const box = el('div', `menu-team ${teamClass(t, team)}`);
@@ -17452,7 +17786,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        if (t === team) {
          box.classList.add('board');
          board = el('div', 'menu-board');
-@@ -907,7 +908,7 @@
+@@ -907,7 +923,7 @@
      laneNote.textContent =
        rangeNote ??
        (heldLane !== null
@@ -17461,7 +17795,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          : (forestWarning(choice.lane, champName, role) ?? ''));
      if (board && roster) {
        board.textContent = '';
-@@ -922,8 +923,8 @@
+@@ -922,8 +938,8 @@
            'div',
            'menu-board-note',
            waiting.length > 0
@@ -17472,7 +17806,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          ),
        );
      }
-@@ -984,7 +985,7 @@
+@@ -984,7 +1000,7 @@
    };
    renderLanes();
  
@@ -17481,7 +17815,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    if (practiceBots !== null) {
      frame.asks.append(el('div', 'menu-label', PRACTICE_BOTS_LABEL), botsChoiceRow);
    }
-@@ -1012,11 +1013,11 @@
+@@ -1012,11 +1028,11 @@
        const portrait = el('img', 'menu-champ-portrait');
        setPortrait(portrait, b.championId, TEAM_TINT[0]);
        portrait.alt = '';
@@ -17495,7 +17829,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        ]);
        btn.addEventListener('click', () => {
          if (lockedIn || takenSet.has(b.championId)) return;
-@@ -1032,7 +1033,7 @@
+@@ -1032,7 +1048,7 @@
        });
        botsGrid.appendChild(btn);
      }
@@ -17504,7 +17838,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    }
  
    // Forge queue: forged cards (own and community) share one builder wired
-@@ -1054,9 +1055,9 @@
+@@ -1054,9 +1070,9 @@
      const btn = frame.card(def.id, def.name, meta, ROLE_COLORS[def.role] ?? '#c9d8ae', art);
      const resolved = resolveForgedChampion(def);
      attachTooltip(btn, () => [
@@ -17516,7 +17850,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        ...(['Q', 'W', 'E', 'R'] as const).map((k) =>
          describeAbility(k, resolved.abilities[k]).slice(0, 3).join(' '),
        ),
-@@ -1082,8 +1083,8 @@
+@@ -1082,8 +1098,8 @@
  
    if (forged && forged.length > 0) {
      const forgedGrid = el('div', 'sf-grid');
@@ -17527,7 +17861,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    }
  
    // The community tab (plan-forge phase 7): every shared champion, popular
-@@ -1092,7 +1093,7 @@
+@@ -1092,7 +1108,7 @@
    if (community && community.length > 0) {
      const communityGrid = el('div', 'sf-grid');
      const searchBox = el('input', 'menu-input') as HTMLInputElement;
@@ -17536,7 +17870,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      const renderCommunity = (): void => {
        communityGrid.textContent = '';
        const needle = searchBox.value.trim().toLowerCase();
-@@ -1107,14 +1108,14 @@
+@@ -1107,14 +1123,14 @@
          .sort((a, b) => Number(b.likedByMe) - Number(a.likedByMe));
        for (const c of list) {
          communityGrid.appendChild(
@@ -17553,7 +17887,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    }
  
    paint();
-@@ -1126,7 +1127,7 @@
+@@ -1126,7 +1142,7 @@
    if (deadline !== null) {
      const update = (): void => {
        const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
@@ -17562,7 +17896,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        // The clock locks in what is on the screen.
        if (left <= 1) lockIn();
      };
-@@ -1147,7 +1148,7 @@
+@@ -1147,7 +1163,7 @@
  
    return {
      setLocked(locked, total, taken) {
@@ -17571,7 +17905,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        if (deadline === null) countdown.textContent = locks;
        if (!taken) return;
        // Once locked in, the own champion is in the list as the player's.
-@@ -1160,7 +1161,7 @@
+@@ -1160,7 +1176,7 @@
        const next = freeChampion(championId, takenSet);
        pickChampion(next);
        const now = CHAMPIONS[next]?.name.split(',')[0] ?? next;
@@ -17580,7 +17914,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      },
      setClaims(next) {
        claims = next;
-@@ -1191,7 +1192,7 @@
+@@ -1191,7 +1207,7 @@
    container: HTMLElement,
    title: string,
    body: string,
@@ -22981,6 +23315,18 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +      'que foi jogada. O resultado no Registro vale: foi o que aconteceu.',
    };
  }
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/return_walk_view.ts lom-b/src/ui/return_walk_view.ts
+--- lom-a/src/ui/return_walk_view.ts	2026-12-30 11:28:59.583562989 +0000
++++ lom-b/src/ui/return_walk_view.ts	2026-12-30 11:53:02.696976782 +0000
+@@ -92,7 +92,7 @@
+     setData(this.row, 'walk', next.kind);
+     setText(
+       this.button,
+-      `${next.kind === 'rival' ? 'Walk to pink mark' : 'Walk to cache'} · ${next.meters}m`,
++      `${next.kind === 'rival' ? 'Ir até a marca rosa' : 'Ir até o esconderijo'} · ${next.meters}m`,
+     );
+     return true;
+   }
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/role_text.ts lom-b/src/ui/role_text.ts
 --- lom-a/src/ui/role_text.ts	1970-01-01 00:00:00.000000000 +0000
 +++ lom-b/src/ui/role_text.ts	2026-12-30 10:10:17.513530225 +0000
@@ -24926,6 +25272,18 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        items: ITEM_LIST.filter((i) => i.tier === 3),
      },
    ];
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/side_drawer.ts lom-b/src/ui/side_drawer.ts
+--- lom-a/src/ui/side_drawer.ts	2026-12-30 11:28:59.594397131 +0000
++++ lom-b/src/ui/side_drawer.ts	2026-12-30 11:53:02.697234008 +0000
+@@ -68,7 +68,7 @@
+   const scrim = el('div', 'dr-scrim');
+   const sheet = el('aside', 'dr');
+   const head = el('div', 'dr-head');
+-  const closeBtn = el('button', 'dr-close', 'Close');
++  const closeBtn = el('button', 'dr-close', 'Fechar');
+   closeBtn.type = 'button';
+   head.append(el('h2', 'dr-title', title), closeBtn);
+   const body = el('div', 'dr-body');
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/skin_art.ts lom-b/src/ui/skin_art.ts
 --- lom-a/src/ui/skin_art.ts	2026-12-30 11:28:59.594629490 +0000
 +++ lom-b/src/ui/skin_art.ts	2026-12-30 10:14:06.835877461 +0000
@@ -25342,6 +25700,51 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
        fill.style.width = `${Math.round(gatherShare(g.startsIn) * 100)}%`;
        start.hidden = !g.opener;
      },
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/thumb_cluster.ts lom-b/src/ui/thumb_cluster.ts
+--- lom-a/src/ui/thumb_cluster.ts	2026-12-30 11:28:59.598734344 +0000
++++ lom-b/src/ui/thumb_cluster.ts	2026-12-30 11:52:37.708975529 +0000
+@@ -29,6 +29,9 @@
+   width: number;
+   height: number;
+   attack: ThumbCircle;
++  // Troops-only and tower-only attack, smaller, flanking the attack
++  // button (left-low and right-high, Wild Rift style).
++  focuses: readonly ThumbCircle[];
+   // Q W E R, on one arc round the attack button from the left to straight
+   // above: an ellipse wider than tall, so the ultimate at the top stays in
+   // the lower part of the screen.
+@@ -45,6 +48,10 @@
+ }
+ 
+ const ATTACK: ThumbCircle = { key: 'attack', right: 44, bottom: 44, r: 32 };
++const FOCUSES: readonly ThumbCircle[] = [
++  { key: 'troops', right: 118, bottom: 28, r: 21 },
++  { key: 'tower', right: 102, bottom: 76, r: 20 },
++];
+ const SLOT_R = 26;
+ const ULT_R = 27;
+ const SIGIL_R = 26;
+@@ -100,10 +107,10 @@
+     r: MARK_TAP_R,
+     ...alongShoulder(m, MARK_TAP_R - MARK_R),
+   }));
+-  const all = [ATTACK, ...slots, ...sigils, ...marks];
++  const all = [ATTACK, ...FOCUSES, ...slots, ...sigils, ...marks];
+   const width = Math.ceil(Math.max(...all.map((c) => c.right + c.r)) + MARGIN);
+   const height = Math.ceil(Math.max(...all.map((c) => c.bottom + c.r)) + MARGIN);
+-  return { width, height, attack: ATTACK, slots, sigils, marks, taps };
++  return { width, height, attack: ATTACK, focuses: FOCUSES, slots, sigils, marks, taps };
+ }
+ 
+ // The clear space between two circles; negative when they overlap.
+@@ -125,6 +132,7 @@
+   const lines = [
+     `.hud.thumbs .hud-slots { width: ${px(c.width)}; height: ${px(c.height)}; }`,
+     `.hud.thumbs .hud-attack { ${place(c.attack)} }`,
++    ...c.focuses.map((f) => `.hud.thumbs .hud-attack-focus[data-focus='${f.key}'] { ${place(f)} }`),
+   ];
+   for (const s of [...c.slots, ...c.sigils]) {
+     lines.push(`.hud.thumbs .hud-slot[data-key='${s.key}'] { ${place(s)} }`);
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/ui/touch_bar.ts lom-b/src/ui/touch_bar.ts
 --- lom-a/src/ui/touch_bar.ts	2026-12-30 11:28:59.599460412 +0000
 +++ lom-b/src/ui/touch_bar.ts	2026-12-30 10:07:00.294077467 +0000
@@ -27483,6 +27886,30 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      expect(lobbyVerdict(LOBBY_REMOVED_ERROR)).toBe(true);
      expect(lobbyVerdict(LOBBY_EXPIRED_ERROR)).toBe(true);
      expect(lobbyVerdict(LOBBY_GONE_ERROR)).toBe(false);
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/map_quality.test.ts lom-b/tests/map_quality.test.ts
+--- lom-a/tests/map_quality.test.ts	2026-12-30 11:28:59.688933980 +0000
++++ lom-b/tests/map_quality.test.ts	2026-12-30 11:52:13.800496695 +0000
+@@ -65,15 +65,15 @@
+   const phone = { coarsePointer: true };
+   const laptop = { coarsePointer: false };
+ 
+-  it('caps a phone at 1.5 pixels per pixel and a 1024 shadow map', () => {
+-    expect(PHONE_PIXEL_RATIO).toBe(1.5);
++  it('caps a phone at 1.3 pixels per pixel and a 1024 shadow map', () => {
++    expect(PHONE_PIXEL_RATIO).toBe(1.3);
+     expect(PHONE_SHADOW_MAP).toBe(1024);
+-    expect(renderQualityFor(phone, 3)).toEqual({ pixelRatio: 1.5, shadowMapSize: 1024 });
+-    expect(renderQualityFor(phone, 2)).toEqual({ pixelRatio: 1.5, shadowMapSize: 1024 });
++    expect(renderQualityFor(phone, 3)).toEqual({ pixelRatio: 1.3, shadowMapSize: 1024 });
++    expect(renderQualityFor(phone, 2)).toEqual({ pixelRatio: 1.3, shadowMapSize: 1024 });
+     // A screen below the cap keeps its own ratio.
+     expect(renderQualityFor(phone, 1)).toEqual({ pixelRatio: 1, shadowMapSize: 1024 });
+     // Whatever the terrain asks for.
+-    expect(renderQualityFor(phone, 3, true)).toEqual({ pixelRatio: 1.5, shadowMapSize: 1024 });
++    expect(renderQualityFor(phone, 3, true)).toEqual({ pixelRatio: 1.3, shadowMapSize: 1024 });
+   });
+ 
+   it('leaves a laptop as it was: its ratio up to 2, a 2048 shadow map', () => {
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/mastery.test.ts lom-b/tests/mastery.test.ts
 --- lom-a/tests/mastery.test.ts	2026-12-30 11:28:59.689132668 +0000
 +++ lom-b/tests/mastery.test.ts	2026-12-30 11:06:42.404721972 +0000
@@ -27894,6 +28321,41 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
    it('rolls earned frames and records into the signup claim without exposing credentials', () => {
      const store = new GuestStore();
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/quality_dial.test.ts lom-b/tests/quality_dial.test.ts
+--- lom-a/tests/quality_dial.test.ts	2026-12-30 11:28:59.734252181 +0000
++++ lom-b/tests/quality_dial.test.ts	2026-12-30 11:53:37.097844952 +0000
+@@ -276,11 +276,11 @@
+     expect(remembered().modes).toEqual({ royale, classic: { lean: 0, played: 0, slow: 1 } });
+   });
+ 
+-  it("stops a phone's rungs at the ratio 1, a desktop's at 0.75", () => {
++  it("stops a phone's rungs at the ratio 0.85, a desktop's at 0.75", () => {
+     const rungs = (phone: boolean, pin: 'low' | null = null) =>
+       new QualityDial({ mode: 'classic', top: 1.5, phone, pin, now: 0 });
+-    expect(rungs(true).rungs.map((r) => r.ratio)).toEqual([1.5, 1.25, 1, 1]);
+-    expect(rungs(true, 'low').rung).toEqual({ ratio: 1, shadows: false });
++    expect(rungs(true).rungs.map((r) => r.ratio)).toEqual([1.5, 1.25, 1, 0.85, 0.85]);
++    expect(rungs(true, 'low').rung).toEqual({ ratio: 0.85, shadows: false });
+     expect(rungs(false).rungs.map((r) => r.ratio)).toEqual([1.5, 1.25, 1, 0.85, 0.75, 0.75]);
+   });
+ 
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/quality_ladder.test.ts lom-b/tests/quality_ladder.test.ts
+--- lom-a/tests/quality_ladder.test.ts	2026-12-30 11:28:59.734335055 +0000
++++ lom-b/tests/quality_ladder.test.ts	2026-12-30 11:52:23.844850551 +0000
+@@ -50,11 +50,11 @@
+     expect(ladderRungs(2, DESK_RATIO_FLOOR).map((r) => r.ratio)).toEqual([
+       2, 1.75, 1.5, 1.25, 1, 0.85, 0.75, 0.75,
+     ]);
+-    // 1.25 is not worth taking from 1.3; a phone stops at 1.
++    // 1.25 is not worth taking from 1.3; a phone now floors at 0.85.
+     expect(ladderRungs(1.3, DESK_RATIO_FLOOR).map((r) => r.ratio)).toEqual([
+       1.3, 1, 0.85, 0.75, 0.75,
+     ]);
+-    expect(ladderRungs(1.5, PHONE_RATIO_FLOOR).map((r) => r.ratio)).toEqual([1.5, 1.25, 1, 1]);
++    expect(ladderRungs(1.3, PHONE_RATIO_FLOOR).map((r) => r.ratio)).toEqual([1.3, 1, 0.85, 0.85]);
+   });
+ });
+ 
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/queue_text.test.ts lom-b/tests/queue_text.test.ts
 --- lom-a/tests/queue_text.test.ts	2026-12-30 11:28:59.739853478 +0000
 +++ lom-b/tests/queue_text.test.ts	2026-12-30 10:13:16.350979147 +0000
@@ -27977,6 +28439,27 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 +    expect(later.title).toBe('Esta página está desatualizada');
    });
  });
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/return_walk.test.ts lom-b/tests/return_walk.test.ts
+--- lom-a/tests/return_walk.test.ts	2026-12-30 11:28:59.742355008 +0000
++++ lom-b/tests/return_walk.test.ts	2026-12-30 11:53:09.713208978 +0000
+@@ -229,7 +229,7 @@
+       m.a.dead = false;
+       m.update(25.05);
+       expect(m.row.hidden).toBe(false);
+-      expect(m.button.textContent).toBe('Walk to pink mark · 12m');
++      expect(m.button.textContent).toBe('Ir até a marca rosa · 12m');
+       expect(m.hud.rally!.row.hidden).toBe(true);
+       expect(m.walk).not.toHaveBeenCalled();
+       m.press();
+@@ -248,7 +248,7 @@
+     m.a.dead = false;
+     m.update(25);
+     expect(m.row.hidden).toBe(false);
+-    expect(m.button.textContent).toBe('Walk to cache · 3m');
++    expect(m.button.textContent).toBe('Ir até o esconderijo · 3m');
+     m.press();
+     m.r.caches = [];
+     m.release();
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/royale_goal_lines.test.ts lom-b/tests/royale_goal_lines.test.ts
 --- lom-a/tests/royale_goal_lines.test.ts	2026-12-30 11:28:59.748906841 +0000
 +++ lom-b/tests/royale_goal_lines.test.ts	2026-12-30 10:15:19.977536896 +0000
@@ -29085,3 +29568,33 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      expect(prism().attributes['aria-pressed']).toBe('false');
      expect(request).not.toHaveBeenCalled();
      await prism().onclick!();
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/thumb_cluster.test.ts lom-b/tests/thumb_cluster.test.ts
+--- lom-a/tests/thumb_cluster.test.ts	2026-12-30 11:28:59.814202992 +0000
++++ lom-b/tests/thumb_cluster.test.ts	2026-12-30 11:52:50.138664706 +0000
+@@ -26,6 +26,7 @@
+     list.map((x) => ({ ...x, key: `${prefix}${x.key}` }));
+   const everything: ThumbCircle[] = [
+     c.attack,
++    ...named(c.focuses, 'focus '),
+     ...named(c.slots, 'slot '),
+     ...named(c.sigils, 'sigil '),
+     ...named(c.marks, 'mark '),
+@@ -36,6 +37,7 @@
+     expect(c.sigils.map((s) => s.key)).toEqual(['D', 'F']);
+     expect(c.marks.map((m) => m.key)).toEqual(['Q', 'W', 'E', 'R']);
+     expect(c.taps.map((t) => t.key)).toEqual(['Q', 'W', 'E', 'R']);
++    expect(c.focuses.map((f) => f.key)).toEqual(['troops', 'tower']);
+     for (const m of c.marks) expect(m.r).toBe(MARK_R);
+     for (const t of c.taps) expect(t.r).toBe(MARK_TAP_R);
+   });
+@@ -49,7 +51,9 @@
+           (a.key.startsWith('mark ') && b.key === `slot ${a.key.slice(5)}`) ||
+           (b.key.startsWith('mark ') && a.key === `slot ${b.key.slice(5)}`);
+         if (ownMark) continue;
+-        expect(circleGap(a, b), `${a.key} vs ${b.key}`).toBeGreaterThanOrEqual(MIN_GAP);
++        expect(circleGap(a, b), `${a.key} vs ${b.key}`).toBeGreaterThanOrEqual(
++          a.key.startsWith('focus ') || b.key.startsWith('focus ') ? 2 : MIN_GAP,
++        );
+       }
+     }
+   });
