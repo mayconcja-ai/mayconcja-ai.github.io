@@ -51,7 +51,7 @@ jobs:
         run: |
           cd game/dist
           find . -name '*.gz' -delete
-          rm -rf films press social-card.jpg
+          rm -rf films press
           cp ../LICENSE ./LICENSE
           cp ../CREDITS.md ./CREDITS.md
           touch .nojekyll
