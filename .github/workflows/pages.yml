@@ -1,0 +1,76 @@
+name: Publicar League of Macacos (teste)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Baixar o projeto original (Claude of Legends, MIT)
+        run: |
+          curl -L --fail -o /tmp/upstream.zip https://codeload.github.com/killian01/claude-of-legends/zip/refs/heads/main
+          unzip -q /tmp/upstream.zip -d /tmp/upstream
+          mv /tmp/upstream/claude-of-legends-main game
+
+      - name: Aplicar as modificações do League of Macacos
+        run: |
+          cd game
+          patch -p1 --forward < ../league-of-macacos.patch
+          for f in ../assets-b64/*.b64; do
+            name=$(basename "$f" .b64)
+            base64 -d "$f" > "public/$name"
+          done
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar e montar o jogo
+        working-directory: game
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.34.5 --activate
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: Enxugar e incluir licença/créditos
+        run: |
+          cd game/dist
+          find . -name '*.gz' -delete
+          rm -rf films press social-card.jpg
+          cp ../LICENSE ./LICENSE
+          cp ../CREDITS.md ./CREDITS.md
+          touch .nojekyll
+          du -sh .
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: game/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
