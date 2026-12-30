@@ -1,6 +1,6 @@
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/index.html lom-b/index.html
 --- lom-a/index.html	2026-12-30 09:47:55.000000000 +0000
-+++ lom-b/index.html	2026-12-30 09:53:24.585618992 +0000
++++ lom-b/index.html	2026-12-30 11:19:23.558927123 +0000
 @@ -1,5 +1,5 @@
  <!doctype html>
 -<html lang="en">
@@ -17,7 +17,7 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
      <!-- The card this page becomes when someone posts the link. Discord,
           Slack, X, Reddit and every search result read these tags and
           nothing else: without them a shared link is a grey box with one
-@@ -27,14 +27,14 @@
+@@ -27,30 +27,30 @@
           PRIVACY.md that no third party sees a visitor still holds. -->
      <meta
        name="description"
@@ -34,9 +34,11 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 -      content="A MOBA in a browser tab: a fifty-champion battle royale on a small planet, and the classic 5v5. Nothing to install."
 +      content="Um MOBA na aba do navegador: battle royale com cinquenta campeões num planetinha e o clássico 5v5. Nada para instalar."
      />
-     <meta property="og:url" content="https://claudeoflegends.com/" />
-     <meta property="og:image" content="https://claudeoflegends.com/social-card.jpg?v=orchard" />
-@@ -42,13 +42,13 @@
+-    <meta property="og:url" content="https://claudeoflegends.com/" />
+-    <meta property="og:image" content="https://claudeoflegends.com/social-card.jpg?v=orchard" />
++    <meta property="og:url" content="https://mayconcja-ai.github.io/" />
++    <meta property="og:image" content="https://mayconcja-ai.github.io/social-card.jpg" />
+     <meta property="og:image:width" content="1200" />
      <meta property="og:image:height" content="630" />
      <meta
        property="og:image:alt"
@@ -51,8 +53,11 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
 -      content="A MOBA in a browser tab: a fifty-champion battle royale on a small planet, and the classic 5v5. Nothing to install."
 +      content="Um MOBA na aba do navegador: battle royale com cinquenta campeões num planetinha e o clássico 5v5. Nada para instalar."
      />
-     <meta name="twitter:image" content="https://claudeoflegends.com/social-card.jpg?v=orchard" />
+-    <meta name="twitter:image" content="https://claudeoflegends.com/social-card.jpg?v=orchard" />
++    <meta name="twitter:image" content="https://mayconcja-ai.github.io/social-card.jpg" />
      <style>
+       /* Display face for menu titles; falls back to Georgia. Served from
+          here rather than from Google Fonts: a font on someone else's CDN
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/scripts/make_skin_cards.mjs lom-b/scripts/make_skin_cards.mjs
 --- lom-a/scripts/make_skin_cards.mjs	2026-12-30 09:47:55.000000000 +0000
 +++ lom-b/scripts/make_skin_cards.mjs	2026-12-30 10:14:06.836560196 +0000
@@ -3768,6 +3773,60 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
  ];
  
  export function tierOf(rating: number): Tier {
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/render/edge_pointer.ts lom-b/src/render/edge_pointer.ts
+--- lom-a/src/render/edge_pointer.ts	1970-01-01 00:00:00.000000000 +0000
++++ lom-b/src/render/edge_pointer.ts	2026-12-30 11:19:11.933875591 +0000
+@@ -0,0 +1,50 @@
++// Where the edge-pan pointer stands, and whose it is. A real mouse (or
++// pen) hovering near a screen edge pans the camera, and leaving the
++// window keeps panning. A finger has no hover: touch pointers never set
++// the position, and the compatibility mouse events a phone synthesizes
++// after a tap must not either — a synthesized mouseout at a screen edge
++// used to snap the pointer onto that edge and the camera drifted into
++// the corner by itself, with nobody touching anything. So mouseout only
++// counts once a genuine mouse/pen move has been seen, and any touch
++// ending clears the position (an armed cast's aim hint included: the
++// finger is gone, so nothing may keep panning).
++
++export class EdgePointer {
++  x = -1;
++  y = -1;
++  private mouseSeen = false;
++
++  // A pointermove in stage pixels; touch is not hover and is ignored.
++  move(pointerType: string, x: number, y: number): void {
++    if (pointerType === 'touch') return;
++    this.mouseSeen = true;
++    this.x = x;
++    this.y = y;
++  }
++
++  // The mouse left the window: snap to the closest edge so panning
++  // continues in the direction it left. Ignored until a real mouse has
++  // moved — on a phone this event is synthesized from taps.
++  mouseOut(x: number, y: number, width: number, height: number): void {
++    if (!this.mouseSeen) return;
++    const dists = [x, width - x, y, height - y];
++    const closest = dists.indexOf(Math.min(...dists));
++    this.x = x;
++    this.y = y;
++    if (closest === 0) this.x = 0;
++    else if (closest === 1) this.x = width;
++    else if (closest === 2) this.y = 0;
++    else this.y = height;
++  }
++
++  // An armed cast's finger position, fed while it aims (touch.ts).
++  hint(x: number, y: number): void {
++    this.x = x;
++    this.y = y;
++  }
++
++  clear(): void {
++    this.x = -1;
++    this.y = -1;
++  }
++}
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/render/picture_watch.ts lom-b/src/render/picture_watch.ts
 --- lom-a/src/render/picture_watch.ts	2026-12-30 09:47:55.000000000 +0000
 +++ lom-b/src/render/picture_watch.ts	2026-12-30 10:59:48.706284312 +0000
@@ -3805,6 +3864,117 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
          reload: true,
        };
    }
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/render/renderer.ts lom-b/src/render/renderer.ts
+--- lom-a/src/render/renderer.ts	2026-12-30 09:47:55.000000000 +0000
++++ lom-b/src/render/renderer.ts	2026-12-30 11:19:19.153104594 +0000
+@@ -66,6 +66,7 @@
+ } from './ability_vfx';
+ import { aspectColor, WRATH_COLOR } from './aspect_colors';
+ import { bodyDress, dressBody, warmUnit } from './body_dress';
++import { EdgePointer } from './edge_pointer';
+ import { BodySize } from './body_size';
+ import { buildCampMesh } from './camp_shapes';
+ import { castPaint, paintEffects, unitPaint } from './caster_paint';
+@@ -680,8 +681,7 @@
+   // Free camera: null follows the player; edge pan or a minimap look sets
+   // it, Space clears it back to following.
+   private freeCam: THREE.Vector3 | null = null;
+-  private pointerX = -1;
+-  private pointerY = -1;
++  private readonly edgePointer = new EdgePointer();
+   // A thumb aims in world space (game/touch.ts): while set, the aim
+   // preview follows this point instead of the pointer.
+   private aimWorld: Vec2 | null = null;
+@@ -1016,8 +1016,7 @@
+     const onPointerMove = (e: PointerEvent): void => {
+       if (e.pointerType === 'touch') return;
+       const p = pointOnStage(this.gl.domElement, e.clientX, e.clientY);
+-      this.pointerX = p.x;
+-      this.pointerY = p.y;
++      this.edgePointer.move(e.pointerType, p.x, p.y);
+     };
+     window.addEventListener('pointermove', onPointerMove);
+     this.cleanups.push(() => window.removeEventListener('pointermove', onPointerMove));
+@@ -1028,22 +1027,24 @@
+       if (e.relatedTarget !== null) return;
+       const { width: w, height: h } = stageSizeOf(this.gl.domElement);
+       const at = pointOnStage(this.gl.domElement, e.clientX, e.clientY);
+-      const dists = [at.x, w - at.x, at.y, h - at.y];
+-      const closest = dists.indexOf(Math.min(...dists));
+-      this.pointerX = at.x;
+-      this.pointerY = at.y;
+-      if (closest === 0) this.pointerX = 0;
+-      else if (closest === 1) this.pointerX = w;
+-      else if (closest === 2) this.pointerY = 0;
+-      else this.pointerY = h;
++      this.edgePointer.mouseOut(at.x, at.y, w, h);
+     };
+     window.addEventListener('mouseout', onMouseOut);
+     this.cleanups.push(() => window.removeEventListener('mouseout', onMouseOut));
+     // Alt-tabbing away must not leave the camera drifting forever.
+     const onWindowBlur = (): void => {
+-      this.pointerX = -1;
+-      this.pointerY = -1;
++      this.edgePointer.clear();
+     };
++    // A finger lifting ends any aim hint with it, however the gesture
++    // ended (release, cancel, a second finger): nothing may keep the
++    // camera panning once no finger is down.
++    const onTouchEnd = (e: PointerEvent): void => {
++      if (e.pointerType === 'touch') this.edgePointer.clear();
++    };
++    window.addEventListener('pointerup', onTouchEnd);
++    window.addEventListener('pointercancel', onTouchEnd);
++    this.cleanups.push(() => window.removeEventListener('pointerup', onTouchEnd));
++    this.cleanups.push(() => window.removeEventListener('pointercancel', onTouchEnd));
+     window.addEventListener('blur', onWindowBlur);
+     this.cleanups.push(() => window.removeEventListener('blur', onWindowBlur));
+ 
+@@ -1632,8 +1633,7 @@
+   // the stage's pixels, so the aim preview tracks it (the window
+   // pointermove tracker skips touch).
+   setPointerHint(x: number, y: number): void {
+-    this.pointerX = x;
+-    this.pointerY = y;
++    this.edgePointer.hint(x, y);
+   }
+ 
+   setAimWorld(p: Vec2 | null): void {
+@@ -1645,8 +1645,7 @@
+   // Forget the hint once the cast fires or cancels, or a finger left near a
+   // screen edge would edge-pan the camera forever.
+   clearPointerHint(): void {
+-    this.pointerX = -1;
+-    this.pointerY = -1;
++    this.edgePointer.clear();
+   }
+ 
+   // Lets the HUD veto edge panning while a modal (the shop) is open.
+@@ -1873,7 +1872,7 @@
+     // The aim in the world's space, then in the renderer's own.
+     const worldAim =
+       this.aimWorldRaw ??
+-      (this.pointerX >= 0 ? this.groundPointAt(this.pointerX, this.pointerY) : null);
++      (this.edgePointer.x >= 0 ? this.groundPointAt(this.edgePointer.x, this.edgePointer.y) : null);
+     const cursor =
+       this.aimWorld ??
+       (worldAim && this.planet && worldAim.y !== undefined
+@@ -1925,12 +1924,12 @@
+   // MOBA style. Starts from wherever the camera currently looks.
+   private updateFreeCam(dtMs: number, followPos: THREE.Vector3 | null): void {
+     const EDGE_PX = 28;
+-    if (this.pointerX < 0 || !this.edgePanGate()) return;
++    if (this.edgePointer.x < 0 || !this.edgePanGate()) return;
+     const rect = this.canvasRect();
+     // Clamp instead of rejecting: a pointer past the window edge counts as
+     // sitting ON that edge, so panning continues outside the window.
+-    const x = Math.max(0, Math.min(rect.width, this.pointerX - rect.left));
+-    const y = Math.max(0, Math.min(rect.height, this.pointerY - rect.top));
++    const x = Math.max(0, Math.min(rect.width, this.edgePointer.x - rect.left));
++    const y = Math.max(0, Math.min(rect.height, this.edgePointer.y - rect.top));
+     let dx = 0;
+     let dz = 0;
+     if (x < EDGE_PX) dx -= 1;
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/src/sim/content/bouts/games.ts lom-b/src/sim/content/bouts/games.ts
 --- lom-a/src/sim/content/bouts/games.ts	2026-12-30 09:47:55.000000000 +0000
 +++ lom-b/src/sim/content/bouts/games.ts	2026-12-30 10:14:15.116036144 +0000
@@ -26209,6 +26379,66 @@ diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude
    });
  
    it('says the passive of every item that has one', () => {
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/edge_pointer.test.ts lom-b/tests/edge_pointer.test.ts
+--- lom-a/tests/edge_pointer.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ lom-b/tests/edge_pointer.test.ts	2026-12-30 11:19:22.034104661 +0000
+@@ -0,0 +1,56 @@
++// The edge-pan pointer (render/edge_pointer.ts): a real mouse pans from
++// the screen edge, a phone's synthesized mouse events never do. The bug
++// this pins: on a phone the camera drifted into a corner by itself,
++// because a compatibility mouseout after a tap snapped the pointer onto
++// a screen edge and edge panning ran forever.
++
++import { describe, expect, it } from 'vitest';
++import { EdgePointer } from '../src/render/edge_pointer';
++
++describe('EdgePointer', () => {
++  it('starts nowhere, so nothing pans', () => {
++    const p = new EdgePointer();
++    expect(p.x).toBeLessThan(0);
++  });
++
++  it('ignores a synthesized mouseout when no mouse has ever moved', () => {
++    const p = new EdgePointer();
++    p.mouseOut(799, 200, 800, 400);
++    expect(p.x).toBeLessThan(0);
++    p.mouseOut(0, 0, 800, 400);
++    expect(p.x).toBeLessThan(0);
++  });
++
++  it('ignores touch moves: a finger has no hover', () => {
++    const p = new EdgePointer();
++    p.move('touch', 799, 200);
++    expect(p.x).toBeLessThan(0);
++    // And the mouseout synthesized after that tap still does nothing.
++    p.mouseOut(799, 200, 800, 400);
++    expect(p.x).toBeLessThan(0);
++  });
++
++  it('tracks a real mouse and keeps panning past the window edge', () => {
++    const p = new EdgePointer();
++    p.move('mouse', 790, 200);
++    expect([p.x, p.y]).toEqual([790, 200]);
++    p.mouseOut(795, 200, 800, 400);
++    expect(p.x).toBe(800);
++    expect(p.y).toBe(200);
++  });
++
++  it('snaps a fast exit to the closest edge', () => {
++    const p = new EdgePointer();
++    p.move('mouse', 400, 30);
++    p.mouseOut(400, 10, 800, 400);
++    expect([p.x, p.y]).toEqual([400, 0]);
++  });
++
++  it('an aim hint stands while the finger aims and clears when it lifts', () => {
++    const p = new EdgePointer();
++    p.hint(799, 399);
++    expect([p.x, p.y]).toEqual([799, 399]);
++    p.clear();
++    expect(p.x).toBeLessThan(0);
++  });
++});
 diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=*.png' '--exclude=*.ico' '--exclude=*.webp' '--exclude=*.jpg' lom-a/tests/envelopes.test.ts lom-b/tests/envelopes.test.ts
 --- lom-a/tests/envelopes.test.ts	2026-12-30 09:47:55.000000000 +0000
 +++ lom-b/tests/envelopes.test.ts	2026-12-30 11:08:14.664033245 +0000
